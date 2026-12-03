@@ -12,21 +12,39 @@
 - 历史会话在启动时**本地回填**一次（读本地事件日志，无模型调用）。
 - 崩溃 / 断电 / 强制结束：每轮落盘 checkpoint + `lifecycle.json` 标记；下次启动检测到"非正常关闭"后自动本地重建，与 Office 自动恢复的预期一致。
 
-## 安装（本地开发）
+## 截图
+
+设置页（引擎 / 触发 / API 预算 / 用量）：
+
+![settings](docs/screenshots/settings.png)
+
+输入框上方的卷末卡片 + 崩溃恢复条：
+
+![composer](docs/screenshots/composer.png)
+
+## 安装
+
+**npm（推荐）**
+
+```bash
+dsh plugin --profile <你的 profile> add dsh-colophon
+```
+
+> `dsh-colophon@0.1.0` 已发布到 npm；市场条目见 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)。与 billion-context 可共存——colophon 不接管上下文压缩，只做摘要沉淀与读取。
+
+**本地开发 / 手动**
 
 ```bash
 dsh plugin --profile desktop add /Users/shibuya/Desktop/DeepSeek/colophon
 ```
 
-或手动把本目录加进 profile `package.json` 的 `dsh.profile.bundles`：
+或把本目录加进 profile `package.json` 的 `dsh.profile.bundles`：
 
 ```json
 "dsh-colophon": "link:/Users/shibuya/Desktop/DeepSeek/colophon"
 ```
 
-> 注意：与 billion-context 可共存——colophon 不接管上下文压缩，只做摘要沉淀与读取。
-
-没有 pnpm 的环境（本机）可手动安装，改两处：
+没有 pnpm 的环境可手动安装，改两处：
 
 ```bash
 mkdir -p ~/.dsh/profiles/desktop/node_modules
