@@ -7,6 +7,20 @@
   "author": {
     "name": "shibuya"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TOOOOOP/colophon.git"
+  },
+  "homepage": "https://github.com/TOOOOOP/colophon#readme",
+  "bugs": "https://github.com/TOOOOOP/colophon/issues",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "digest",
+    "handoff",
+    "tokens"
+  ],
   "type": "module",
   "main": "index.js",
   "exports": {
