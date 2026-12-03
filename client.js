@@ -40,8 +40,10 @@ window.__ModuleLoader__.load({
         settingsLabel: '卷末 Colophon',
         settingsIntro: '规则引擎只读本地日志，不调用模型、不花 token；API 摘要为可选项。',
         engine: '摘要引擎',
-        engineRules: '本地规则（0 token）',
-        engineApi: 'API 摘要（可选的增强）',
+        engineRules: '本地规则',
+        engineRulesHint: '0 token · 本地生成',
+        engineApi: 'API 摘要',
+        engineApiHint: '按次调用模型',
         enabled: '启用卷末',
         triggers: '触发时机',
         onIdle: '会话空闲时',
@@ -90,6 +92,18 @@ window.__ModuleLoader__.load({
         statusOff: '已暂停',
         settingsSubtitle: '把每次对话的最终结论留在本地；重开会话时先看结论，不必重读整段历史。',
         saveHint: '保存后立即生效，无需重启。',
+        note: '注意',
+        unitSessions: '个会话',
+        unitMessages: '条',
+        unitPrice: '元 / 百万 token',
+        perSummaryCapHint: '单次调用超过此金额则按右侧策略处理',
+        dailyBudgetHint: '每天累计消耗的上限',
+        overCapHint: '达到单次/每日上限后的动作',
+        minMessagesHint: '低于该消息数的会话不生成',
+        minTokensHint: '低于该 token 数的会话不生成',
+        queueReason: '原因：{reason}',
+        saving: '保存中…',
+        rangeEmptyHint: '可查询任意自定义区间；结束时间留空表示到当前时刻。',
         enabledHint: '关闭后不再采集新会话；已有摘要仍可查看。',
         engineHint: 'rules 完全本地，0 token；api 每次生成会调用模型，并受下方预算限制。',
         onIdleHint: '智能体停止后几秒内写出摘要。',
@@ -121,8 +135,10 @@ window.__ModuleLoader__.load({
         settingsLabel: 'Colophon',
         settingsIntro: 'The rules engine only reads local logs — no model call, no token spend. API summaries are optional.',
         engine: 'Summary engine',
-        engineRules: 'Local rules (0 tokens)',
-        engineApi: 'API summary (optional)',
+        engineRules: 'Local rules',
+        engineRulesHint: '0 tokens · local',
+        engineApi: 'API summary',
+        engineApiHint: 'Calls a model per digest',
         enabled: 'Enable Colophon',
         triggers: 'Triggers',
         onIdle: 'When a session goes idle',
@@ -171,6 +187,18 @@ window.__ModuleLoader__.load({
         statusOff: 'Paused',
         settingsSubtitle: 'Keep every conversation’s final conclusion locally. Reopen a session and read the conclusion first — no need to replay the whole history.',
         saveHint: 'Changes take effect immediately after saving.',
+        note: 'Note',
+        unitSessions: 'sessions',
+        unitMessages: 'messages',
+        unitPrice: 'CNY / 1M tokens',
+        perSummaryCapHint: 'Above this per-call cost, the policy on the right applies',
+        dailyBudgetHint: 'Daily token ceiling',
+        overCapHint: 'What to do after hitting a cap',
+        minMessagesHint: 'Sessions below this are skipped',
+        minTokensHint: 'Sessions below this are skipped',
+        queueReason: 'Reason: {reason}',
+        saving: 'Saving…',
+        rangeEmptyHint: 'Any custom range; leave the end empty to use now.',
         enabledHint: 'When off, new sessions are no longer captured; existing digests stay readable.',
         engineHint: 'Local rules cost 0 tokens. The API engine calls a model per digest and is capped by the budgets below.',
         onIdleHint: 'Write the digest a few seconds after the agent stops.',
@@ -236,7 +264,7 @@ window.__ModuleLoader__.load({
       banner: {
         position: 'fixed', top: 12, left: '50%', transform: 'translateX(-50%)', zIndex: 70,
         display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px',
-        background: 'rgba(84,64,16,0.98)', color: '#ffe9b0', border: '1px solid rgba(255,220,140,0.35)',
+        background: 'rgba(24,28,38,0.97)', color: '#dfe7f7', border: '1px solid rgba(109,151,255,0.4)',
         borderRadius: 10, fontSize: 12, boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
       },
       field: { display: 'flex', flexDirection: 'column', gap: 3, minWidth: 120 },
@@ -255,81 +283,111 @@ window.__ModuleLoader__.load({
       warn: { color: '#ffd27a', fontSize: 11 },
       ok: { color: '#4cc38a', fontSize: 11 },
 
-      // ---- Settings page ----
-      page: { display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13, maxWidth: 760, paddingBottom: 8, lineHeight: 1.5 },
+      // ---- Design tokens: one palette + one spacing scale for every control ----
+      // text / muted / faint    -> three text contrast levels
+      // accent                  -> the only "selected / action" color
+      // amber / green / red     -> status only, always paired with an icon dot
+      page: { display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13, maxWidth: 780, paddingBottom: 6, color: '#e9edf3', lineHeight: 1.55 },
       headCard: {
-        display: 'flex', flexDirection: 'column', gap: 6, padding: '18px 20px', borderRadius: 14,
+        display: 'flex', flexDirection: 'column', gap: 8, padding: '18px 18px 16px', borderRadius: 12,
         border: '1px solid rgba(255,255,255,0.08)',
-        background: 'linear-gradient(135deg, rgba(79,124,255,0.12), rgba(255,255,255,0.02) 62%)',
+        background: 'linear-gradient(135deg, rgba(109,151,255,0.18), rgba(109,151,255,0.03) 58%, rgba(255,255,255,0.015))',
       },
-      headTitle: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 17, fontWeight: 650 },
-      headSub: { fontSize: 12.5, lineHeight: 1.6, opacity: 0.7, maxWidth: 560 },
-      pill: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 22, padding: '0 10px', borderRadius: 999, fontSize: 11.5, fontWeight: 600, whiteSpace: 'nowrap' },
-      pillOn: { background: 'rgba(76,195,138,0.14)', color: '#6fe0a8', border: '1px solid rgba(76,195,138,0.3)' },
-      pillOff: { background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.62)', border: '1px solid rgba(255,255,255,0.12)' },
-      card2: {
-        display: 'flex', flexDirection: 'column', gap: 12, padding: '16px 18px', borderRadius: 14,
-        border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.028)',
+      headTitle: { fontSize: 17, fontWeight: 650, letterSpacing: '-0.01em' },
+      headSub: { fontSize: 12.5, lineHeight: 1.65, color: '#9aa4b5', maxWidth: 600 },
+      headMeta: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 2 },
+      pill: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 22, padding: '0 10px', borderRadius: 999, fontSize: 11.5, fontWeight: 600, whiteSpace: 'nowrap', border: '1px solid transparent' },
+      pillOn: { background: 'rgba(127,215,162,0.12)', color: '#7fd7a2', borderColor: 'rgba(127,215,162,0.32)' },
+      pillOff: { background: 'rgba(255,255,255,0.05)', color: '#9aa4b5', borderColor: 'rgba(255,255,255,0.12)' },
+      pillCount: { background: 'rgba(109,151,255,0.12)', color: '#9db9ff', borderColor: 'rgba(109,151,255,0.3)' },
+      pillDot: { width: 6, height: 6, borderRadius: 999, display: 'inline-block' },
+      card: { borderRadius: 12, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.026)', overflow: 'hidden' },
+      cardHead: { display: 'flex', alignItems: 'center', gap: 8, padding: '11px 14px', borderBottom: '1px solid rgba(255,255,255,0.07)' },
+      cardTitle: { display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600 },
+      accentBar: { width: 3, height: 12, borderRadius: 2, background: '#6d97ff', display: 'inline-block' },
+      cardMeta: { marginLeft: 'auto', fontSize: 11.5, color: '#76819a' },
+      row: { display: 'flex', alignItems: 'center', gap: 16, padding: '12px 14px', minHeight: 46, borderBottom: '1px solid rgba(255,255,255,0.07)', boxSizing: 'border-box' },
+      rowLast: { borderBottom: 'none' },
+      labelBlock: { display: 'flex', flexDirection: 'column', gap: 3, flex: '1 1 180px', minWidth: 0 },
+      label: { fontSize: 13, color: '#e9edf3' },
+      hint: { fontSize: 11.5, lineHeight: 1.6, color: '#9aa4b5' },
+      control: { display: 'flex', alignItems: 'center', gap: 8, flex: '0 0 auto', flexWrap: 'wrap', justifyContent: 'flex-end' },
+      input: {
+        height: 34, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8,
+        border: '1px solid rgba(255,255,255,0.14)', background: 'rgba(0,0,0,0.28)',
+        color: '#e9edf3', fontSize: 12.5, outline: 'none',
       },
-      cardHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-      cardTitle: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 650 },
-      accentBar: { width: 3, height: 14, borderRadius: 2, background: '#4f7cff', display: 'inline-block' },
-      hint: { fontSize: 12, lineHeight: 1.6, opacity: 0.6 },
+      inputNum: { width: 112, textAlign: 'right', fontVariantNumeric: 'tabular-nums' },
+      inputText: { width: 168 },
+      unit: { fontSize: 11.5, color: '#76819a', whiteSpace: 'nowrap' },
+      selectWrap: { position: 'relative', display: 'inline-flex', alignItems: 'center' },
+      select: {
+        appearance: 'none', WebkitAppearance: 'none', height: 34, boxSizing: 'border-box',
+        padding: '0 26px 0 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.14)',
+        background: 'rgba(0,0,0,0.28)', color: '#e9edf3', fontSize: 12.5, cursor: 'pointer', outline: 'none',
+      },
+      chevron: { position: 'absolute', right: 10, pointerEvents: 'none', fontSize: 9, color: '#9aa4b5' },
+      segmented: { display: 'inline-flex', gap: 3, padding: 3, borderRadius: 9, background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.1)' },
+      segItem: {
+        appearance: 'none', border: '1px solid transparent', background: 'transparent', color: '#9aa4b5',
+        borderRadius: 7, padding: '5px 11px', cursor: 'pointer', display: 'inline-flex', flexDirection: 'column',
+        alignItems: 'flex-start', gap: 1, minWidth: 108, textAlign: 'left',
+      },
+      segItemOn: { background: 'rgba(109,151,255,0.16)', borderColor: 'rgba(109,151,255,0.5)', color: '#bcd0ff' },
+      segTitle: { fontSize: 12.5, fontWeight: 550 },
+      segHint: { fontSize: 10.5, color: '#76819a' },
+      segHintOn: { color: 'rgba(188,208,255,0.75)' },
       switchRow: {
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14,
-        padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.07)',
-        background: 'rgba(0,0,0,0.16)', cursor: 'pointer', minHeight: 46, boxSizing: 'border-box',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
+        padding: '12px 14px', minHeight: 52, borderBottom: '1px solid rgba(255,255,255,0.07)',
+        cursor: 'pointer', boxSizing: 'border-box', outline: 'none',
       },
-      switchRowOn: { borderColor: 'rgba(79,124,255,0.45)', background: 'rgba(79,124,255,0.1)' },
+      switchRowOn: { background: 'rgba(109,151,255,0.05)' },
       switchTrack: {
-        position: 'relative', flex: '0 0 auto', width: 38, height: 22, borderRadius: 999,
-        background: 'rgba(255,255,255,0.18)', transition: 'background 120ms ease',
+        position: 'relative', flex: '0 0 auto', width: 40, height: 23, borderRadius: 999,
+        background: 'rgba(255,255,255,0.16)', transition: 'background 140ms ease',
       },
-      switchTrackOn: { background: '#4f7cff' },
+      switchTrackOn: { background: '#5b8cff' },
       switchKnob: {
-        position: 'absolute', top: 3, left: 3, width: 16, height: 16, borderRadius: 999,
-        background: '#fff', transition: 'transform 120ms ease', boxShadow: '0 1px 3px rgba(0,0,0,0.4)',
+        position: 'absolute', top: 3, left: 3, width: 17, height: 17, borderRadius: 999,
+        background: '#fff', transition: 'transform 140ms ease', boxShadow: '0 1px 3px rgba(0,0,0,0.45)',
       },
-      switchKnobOn: { transform: 'translateX(16px)' },
-      callout: {
-        display: 'flex', gap: 8, padding: '10px 12px', borderRadius: 10,
-        border: '1px solid rgba(255,210,122,0.28)', background: 'rgba(255,210,122,0.08)',
-        color: '#ffd27a', fontSize: 12, lineHeight: 1.55,
-      },
-      fieldWide: { display: 'flex', flexDirection: 'column', gap: 5, minWidth: 150, flex: '1 1 150px', maxWidth: 300 },
-      inputWide: {
-        background: 'rgba(0,0,0,0.3)', color: 'inherit', border: '1px solid rgba(255,255,255,0.14)',
-        borderRadius: 8, height: 34, padding: '0 10px', fontSize: 13, width: '100%', boxSizing: 'border-box',
-      },
-      row2: { display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' },
-      actionsBar: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10, paddingTop: 2 },
+      switchKnobOn: { transform: 'translateX(17px)' },
+      callout: { display: 'flex', gap: 8, alignItems: 'flex-start', margin: '10px 14px', padding: '9px 11px', borderRadius: 8, fontSize: 11.5, lineHeight: 1.6, border: '1px solid transparent' },
+      calloutInfo: { background: 'rgba(109,151,255,0.08)', borderColor: 'rgba(109,151,255,0.28)', color: '#c7d7ff' },
+      calloutWarn: { background: 'rgba(238,207,148,0.10)', borderColor: 'rgba(238,207,148,0.34)', color: '#eed7a6' },
+      calloutError: { background: 'rgba(255,130,130,0.10)', borderColor: 'rgba(255,130,130,0.30)', color: '#ffb3b3' },
+      calloutOk: { background: 'rgba(127,215,162,0.10)', borderColor: 'rgba(127,215,162,0.30)', color: '#8fe0b1' },
+      calloutDot: { width: 6, height: 6, borderRadius: 999, marginTop: 6, flex: '0 0 auto' },
+      calloutLabel: { fontWeight: 600, marginRight: 4 },
       buttonPrimary: {
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-        height: 36, minWidth: 104, padding: '0 18px', borderRadius: 9,
-        border: '1px solid rgba(79,124,255,0.9)', background: '#4f7cff', color: '#fff',
-        fontSize: 13, fontWeight: 650, cursor: 'pointer', boxShadow: '0 2px 10px rgba(79,124,255,0.35)',
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, height: 36,
+        minWidth: 108, padding: '0 18px', borderRadius: 9, border: '1px solid #5b8cff',
+        background: '#4f7cff', color: '#fff', fontSize: 13, fontWeight: 650, cursor: 'pointer',
+        boxShadow: '0 2px 10px rgba(79,124,255,0.35)', boxSizing: 'border-box',
       },
       buttonSecondary: {
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-        height: 36, minWidth: 84, padding: '0 14px', borderRadius: 9,
-        border: '1px solid rgba(255,255,255,0.22)', background: 'rgba(255,255,255,0.05)',
-        color: 'inherit', fontSize: 13, fontWeight: 550, cursor: 'pointer',
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, height: 34,
+        minWidth: 84, padding: '0 14px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)',
+        background: 'rgba(255,255,255,0.045)', color: '#e9edf3', fontSize: 12.5, fontWeight: 550,
+        cursor: 'pointer', boxSizing: 'border-box',
       },
-      buttonDisabled: { opacity: 0.45, cursor: 'not-allowed', boxShadow: 'none' },
-      usageGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 },
-      usageCard: {
-        display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 14px', borderRadius: 12,
-        border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(0,0,0,0.18)',
+      buttonDisabled: { opacity: 0.4, cursor: 'not-allowed', boxShadow: 'none' },
+      actionsBar: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10, padding: '10px 14px' },
+      footer: {
+        display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderRadius: 10,
+        border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(20,23,30,0.94)',
+        backdropFilter: 'blur(8px)', position: 'sticky', bottom: 0, zIndex: 2,
       },
-      usageValue: { fontSize: 19, fontWeight: 650, letterSpacing: '-0.01em' },
-      listRow: {
-        display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
-        padding: '8px 10px', borderRadius: 8, background: 'rgba(0,0,0,0.16)', fontSize: 12,
-      },
-      emptyBox: {
-        padding: '14px 12px', borderRadius: 10, border: '1px dashed rgba(255,255,255,0.16)',
-        color: 'rgba(255,255,255,0.5)', fontSize: 12, textAlign: 'center',
-      },
+      footerText: { flex: '1 1 auto', fontSize: 11.5, color: '#76819a', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      usageGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8, padding: '12px 14px 0' },
+      usageCard: { display: 'flex', flexDirection: 'column', gap: 2, padding: '11px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(0,0,0,0.2)' },
+      usageLabel: { fontSize: 11, color: '#9aa4b5' },
+      usageValue: { fontSize: 18, fontWeight: 650, letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums' },
+      usageMeta: { fontSize: 10.5, color: '#76819a' },
+      listRow: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '8px 10px', borderRadius: 8, background: 'rgba(0,0,0,0.2)', fontSize: 12 },
+      emptyBox: { margin: '12px 14px 4px', padding: '14px 12px', borderRadius: 9, border: '1px dashed rgba(255,255,255,0.16)', color: '#76819a', fontSize: 11.5, textAlign: 'center' },
+      grid2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: '12px 14px' },
     }
 
     /** Read/persist the crash banner acknowledgement. */
@@ -450,60 +508,110 @@ window.__ModuleLoader__.load({
       return h(React.Fragment, null, h(CrashBanner), h('div', null, chip), panel)
     }
 
-    /** One labelled number input bound to a form field. */
-    function NumberField({ label, value, onChange, step }) {
-      return h('label', { style: styles.fieldWide },
+    /** A labelled row: text block on the left, control on the right. */
+    function Row({ children, last }) {
+      return h('div', { style: last ? { ...styles.row, ...styles.rowLast } : styles.row }, children)
+    }
+
+    function LabelBlock({ label, hint }) {
+      return h('div', { style: styles.labelBlock },
         h('span', { style: styles.label }, label),
-        h('input', {
-          style: styles.inputWide,
-          type: 'number',
-          step: step ?? 1,
-          value: value ?? '',
-          onChange: event => onChange(Number(event.target.value)),
-        }))
+        hint ? h('span', { style: styles.hint }, hint) : null)
     }
 
-    /** One checkbox row. */
-    function Check({ label, checked, onChange }) {
-      return h('label', { style: styles.check },
-        h('input', { type: 'checkbox', checked: checked === true, onChange: event => onChange(event.target.checked) }),
-        h('span', null, label))
-    }
-
-    /** One card section on the settings page. */
-    function Card({ title, extra, children }) {
-      return h('div', { style: styles.card2 },
+    /** One card section on the settings page: accent bar + title + optional meta. */
+    function Card({ title, meta, children }) {
+      return h('div', { style: styles.card },
         h('div', { style: styles.cardHead },
           h('div', { style: styles.cardTitle }, h('span', { style: styles.accentBar }), title),
-          extra ?? null),
+          meta ? h('span', { style: styles.cardMeta }, meta) : null),
         children)
     }
 
     /** A full-row toggle: the whole row is the click target, the knob is obvious. */
-    function SwitchRow({ label, hint, checked, onChange }) {
+    function SwitchRow({ label, hint, checked, onChange, last }) {
       const on = checked === true
       const toggle = () => onChange(!on)
       return h('div', {
         role: 'switch',
         'aria-checked': on,
         tabIndex: 0,
-        style: on ? { ...styles.switchRow, ...styles.switchRowOn } : styles.switchRow,
+        style: on ? { ...styles.switchRow, ...styles.switchRowOn, ...(last ? styles.rowLast : null) } : { ...styles.switchRow, ...(last ? styles.rowLast : null) },
         onClick: toggle,
-        onKeyDown: event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault()
-            toggle()
-          }
-        },
+        onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle() } },
       },
         h('div', { style: { display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 } },
-          h('span', { style: { fontSize: 13 } }, label),
+          h('span', { style: styles.label }, label),
           hint ? h('span', { style: styles.hint }, hint) : null),
         h('div', { style: on ? { ...styles.switchTrack, ...styles.switchTrackOn } : styles.switchTrack },
           h('div', { style: on ? { ...styles.switchKnob, ...styles.switchKnobOn } : styles.switchKnob })))
     }
 
-    /** Settings page section: engine, triggers, API budget and usage cards. */
+    /** Two-option (or N-option) segmented control, used instead of native selects for the mode fields. */
+    function Segmented({ options, value, onChange }) {
+      return h('div', { style: styles.segmented, role: 'tablist' },
+        options.map(option => {
+          const on = option.value === value
+          return h('button', {
+            key: option.value, type: 'button', role: 'tab', 'aria-selected': on,
+            style: on ? { ...styles.segItem, ...styles.segItemOn } : styles.segItem,
+            onClick: () => onChange(option.value),
+          },
+            h('span', { style: styles.segTitle }, option.label),
+            option.hint ? h('span', { style: on ? { ...styles.segHint, ...styles.segHintOn } : styles.segHint }, option.hint) : null)
+        }))
+    }
+
+    function Select({ value, onChange, children, width }) {
+      return h('div', { style: styles.selectWrap },
+        h('select', { style: { ...styles.select, width: width ?? 168 }, value, onChange: event => onChange(event.target.value) }, children),
+        h('span', { style: styles.chevron, 'aria-hidden': 'true' }, '▾'))
+    }
+
+    /** Exactly one numeric input with a trailing unit; used by every numeric setting. */
+    function NumberRow({ label, hint, value, onChange, step, unit, last }) {
+      return h(Row, { last },
+        h(LabelBlock, { label, hint }),
+        h('div', { style: styles.control },
+          h('input', {
+            style: { ...styles.input, ...styles.inputNum }, type: 'number', step: step ?? 1,
+            value: value ?? '', onChange: event => onChange(Number(event.target.value)),
+          }),
+          unit ? h('span', { style: styles.unit }, unit) : null))
+    }
+
+    function TextRow({ label, hint, value, onChange, placeholder, width, last }) {
+      return h(Row, { last },
+        h(LabelBlock, { label, hint }),
+        h('div', { style: styles.control },
+          h('input', {
+            style: { ...styles.input, ...styles.inputText, width: width ?? styles.inputText.width },
+            value: value ?? '', placeholder, onChange: event => onChange(event.target.value),
+          })))
+    }
+
+    /** Inline status message with one consistent shape: a colored dot + readable text. */
+    function Callout({ tone = 'info', label, children }) {
+      const palette = {
+        info: [styles.calloutInfo, '#6d97ff'],
+        warn: [styles.calloutWarn, '#eecf94'],
+        error: [styles.calloutError, '#ff9b9b'],
+        ok: [styles.calloutOk, '#7fd7a2'],
+      }[tone] || [styles.calloutInfo, '#6d97ff']
+      return h('div', { style: { ...styles.callout, ...palette[0] }, role: tone === 'error' ? 'alert' : 'status' },
+        h('span', { style: { ...styles.calloutDot, background: palette[1] } }),
+        h('span', { style: { minWidth: 0 } },
+          label ? h('span', { style: styles.calloutLabel }, label) : null,
+          children))
+    }
+
+    function StatusPill({ on, onText, offText }) {
+      return h('span', { style: on ? { ...styles.pill, ...styles.pillOn } : { ...styles.pill, ...styles.pillOff } },
+        h('span', { style: { ...styles.pillDot, background: on ? '#7fd7a2' : 'rgba(255,255,255,0.35)' } }),
+        on ? onText : offText)
+    }
+
+    /** Settings page section: unified controls, one palette, one spacing scale. */
     function ColophonSettings() {
       const [form, setForm] = useState(null)
       const [status, setStatus] = useState(null)
@@ -511,6 +619,7 @@ window.__ModuleLoader__.load({
       const [range, setRange] = useState({ from: '', to: '' })
       const [message, setMessage] = useState('')
       const [failed, setFailed] = useState('')
+      const [saving, setSaving] = useState(false)
 
       useEffect(() => {
         let alive = true
@@ -530,8 +639,7 @@ window.__ModuleLoader__.load({
       const update = (section, key, value) => {
         setForm(current => {
           if (!current) return current
-          const next = { ...current, [section]: { ...current[section], [key]: value } }
-          return next
+          return { ...current, [section]: { ...current[section], [key]: value } }
         })
         setMessage('')
       }
@@ -542,6 +650,7 @@ window.__ModuleLoader__.load({
 
       const save = async () => {
         if (!form) return
+        setSaving(true)
         setFailed('')
         try {
           const patch = {
@@ -557,6 +666,8 @@ window.__ModuleLoader__.load({
           setMessage(tr('saved'))
         } catch (cause) {
           setFailed(tr('saveFailed', { message: String(cause?.message ?? cause) }))
+        } finally {
+          setSaving(false)
         }
       }
 
@@ -582,45 +693,51 @@ window.__ModuleLoader__.load({
       }
 
       if (!form) {
-        return h('div', { style: styles.section },
+        return h('div', { style: { ...styles.page, padding: 14 } },
           h(CrashBanner),
-          h('div', { style: styles.muted }, failed || tr('loading')))
+          h('div', { style: { fontSize: 12, color: '#9aa4b5' } }, failed || tr('loading')))
       }
 
       const usage = status?.usage ?? {}
-      const usageCard = (label, range) => h('div', { style: styles.usageCard },
-        h('div', { style: styles.label }, label),
-        h('div', { style: styles.usageValue }, money(range?.costCNY)),
-        h('div', { style: styles.hint }, tr('tokensLabel', { tokens: integer(range?.tokens) }), ' · ', tr('calls', { count: range?.calls ?? 0 })))
+      const usageCard = (label, slot) => h('div', { style: styles.usageCard },
+        h('div', { style: styles.usageLabel }, label),
+        h('div', { style: styles.usageValue }, money(slot?.costCNY)),
+        h('div', { style: styles.usageMeta }, tr('tokensLabel', { tokens: integer(slot?.tokens) }), ' · ', tr('calls', { count: slot?.calls ?? 0 })))
 
       const queueItems = status?.queueItems ?? []
       const queueCount = Number(status?.queueCount ?? status?.queue ?? 0) || 0
       const enabled = form.enabled === true
       const apiOn = form.engine === 'api'
-      const pill = (on, onText, offText) => h('span', { style: on ? { ...styles.pill, ...styles.pillOn } : { ...styles.pill, ...styles.pillOff } },
-        h('span', { style: { width: 6, height: 6, borderRadius: 999, background: on ? '#6fe0a8' : 'rgba(255,255,255,0.4)' } }),
-        on ? onText : offText)
+      const batchOn = form.triggers.closeBatch === true
 
       return h('div', { style: styles.page },
         h(CrashBanner),
         h('div', { style: styles.headCard },
-          h('div', { style: styles.headTitle },
-            '卷末 · Colophon',
-            pill(enabled, tr('statusOn'), tr('statusOff'))),
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' } },
+            h('span', { style: styles.headTitle }, '卷末 Colophon'),
+            h(StatusPill, { on: enabled, onText: tr('statusOn'), offText: tr('statusOff') })),
           h('div', { style: styles.headSub }, tr('settingsSubtitle')),
-          h('div', { style: styles.hint }, tr('saveHint'))),
+          h('div', { style: styles.headMeta },
+            h('span', { style: styles.hint }, tr('saveHint')),
+            status ? h('span', { style: { ...styles.hint, marginLeft: 'auto' } }, tr('dataRoot'), '：', status.dataRoot) : null)),
+
         h(Card, { title: tr('basicTitle') },
           h(SwitchRow, {
             label: tr('enabled'), hint: tr('enabledHint'), checked: enabled,
-            onChange: value => updateTop('enabled', value),
+            onChange: value => updateTop('enabled', value), last: true,
           }),
-          h('div', { style: styles.row2 },
-            h('label', { style: styles.fieldWide },
-              h('span', { style: styles.label }, tr('engine')),
-              h('select', { style: styles.inputWide, value: form.engine, onChange: event => updateTop('engine', event.target.value) },
-                h('option', { value: 'rules' }, tr('engineRules')),
-                h('option', { value: 'api' }, tr('engineApi')))),
-            h('div', { style: { ...styles.hint, flex: '1 1 240px', paddingBottom: 6 } }, tr('engineHint')))),
+          h(Row, { last: true },
+            h(LabelBlock, { label: tr('engine'), hint: tr('engineHint') }),
+            h('div', { style: styles.control },
+              h(Segmented, {
+                value: form.engine,
+                onChange: value => updateTop('engine', value),
+                options: [
+                  { value: 'rules', label: tr('engineRules'), hint: tr('engineRulesHint') },
+                  { value: 'api', label: tr('engineApi'), hint: tr('engineApiHint') },
+                ],
+              })))),
+
         h(Card, { title: tr('triggers') },
           h(SwitchRow, {
             label: tr('onIdle'), hint: tr('onIdleHint'), checked: form.triggers.onIdle === true,
@@ -631,52 +748,75 @@ window.__ModuleLoader__.load({
             onChange: value => update('triggers', 'onSwitch', value),
           }),
           h(SwitchRow, {
-            label: tr('closeBatch'), checked: form.triggers.closeBatch === true,
+            label: tr('closeBatch'), checked: batchOn, last: !batchOn,
             onChange: value => update('triggers', 'closeBatch', value),
           }),
-          h('div', { style: styles.callout }, tr('closeBatchWarn')),
-          h(NumberField, {
-            label: tr('closeBatchMax'), value: form.triggers.closeBatchMaxSessions, step: 1,
-            onChange: value => update('triggers', 'closeBatchMaxSessions', value),
-          })),
-        h(Card, {
-          title: tr('apiSection'),
-          extra: pill(apiOn, tr('apiOn'), tr('apiOff')),
-        },
-          h('div', { style: styles.hint }, tr('apiNote')),
-          h('div', { style: styles.row2 },
-            h('label', { style: styles.fieldWide },
-              h('span', { style: styles.label }, tr('provider')),
-              h('input', { style: styles.inputWide, value: form.api.provider, placeholder: 'deepseek', onChange: event => update('api', 'provider', event.target.value) })),
-            h('label', { style: styles.fieldWide },
-              h('span', { style: styles.label }, tr('model')),
-              h('input', { style: styles.inputWide, value: form.api.model, onChange: event => update('api', 'model', event.target.value) }))),
-          h('div', { style: styles.row2 },
-            h(NumberField, { label: tr('priceIn'), value: form.api.priceInCNYPerM, step: 0.1, onChange: value => update('api', 'priceInCNYPerM', value) }),
-            h(NumberField, { label: tr('priceOut'), value: form.api.priceOutCNYPerM, step: 0.1, onChange: value => update('api', 'priceOutCNYPerM', value) })),
-          h('div', { style: styles.row2 },
-            h(NumberField, { label: tr('perSummaryCap'), value: form.api.maxCostPerSummaryCNY, step: 0.01, onChange: value => update('api', 'maxCostPerSummaryCNY', value) }),
-            h(NumberField, { label: tr('dailyBudget'), value: form.api.dailyTokenBudget, step: 1000, onChange: value => update('api', 'dailyTokenBudget', value) }),
-            h('label', { style: styles.fieldWide },
-              h('span', { style: styles.label }, tr('overCap')),
-              h('select', { style: styles.inputWide, value: form.api.overCap, onChange: event => update('api', 'overCap', event.target.value) },
-                h('option', { value: 'queue' }, tr('overCapQueue')),
-                h('option', { value: 'skip' }, tr('overCapSkip'))))),
+          batchOn ? h('div', null,
+            h(NumberRow, {
+              label: tr('closeBatchMax'), unit: tr('unitSessions'), step: 1,
+              value: form.triggers.closeBatchMaxSessions, last: true,
+              onChange: value => update('triggers', 'closeBatchMaxSessions', value),
+            }),
+            h(Callout, { tone: 'warn', label: tr('note') }, tr('closeBatchWarn'))) : null),
+
+        h(Card, { title: tr('apiSection'), meta: h(StatusPill, { on: apiOn, onText: tr('apiOn'), offText: tr('apiOff') }) },
+          h(Callout, { tone: 'info' }, tr('apiNote')),
+          h(TextRow, { label: tr('provider'), hint: 'deepseek-official', value: form.api.provider, width: 200, onChange: value => update('api', 'provider', value) }),
+          h(TextRow, { label: tr('model'), hint: 'deepseek-chat', value: form.api.model, width: 200, onChange: value => update('api', 'model', value) }),
+          h(Row, null,
+            h(LabelBlock, { label: tr('priceIn'), hint: tr('unitPrice') }),
+            h('div', { style: styles.control },
+              h('input', {
+                style: { ...styles.input, ...styles.inputNum }, type: 'number', step: 0.1,
+                value: form.api.priceInCNYPerM ?? '', onChange: event => update('api', 'priceInCNYPerM', Number(event.target.value)),
+              }),
+              h('span', { style: styles.unit }, '元')),
+            ),
+          h(NumberRow, {
+            label: tr('priceOut'), hint: tr('unitPrice'), step: 0.1, unit: '元',
+            value: form.api.priceOutCNYPerM, onChange: value => update('api', 'priceOutCNYPerM', value),
+          }),
+          h(NumberRow, {
+            label: tr('perSummaryCap'), hint: tr('perSummaryCapHint'), step: 0.01, unit: '元',
+            value: form.api.maxCostPerSummaryCNY, onChange: value => update('api', 'maxCostPerSummaryCNY', value),
+          }),
+          h(NumberRow, {
+            label: tr('dailyBudget'), hint: tr('dailyBudgetHint'), step: 1000, unit: 'tokens',
+            value: form.api.dailyTokenBudget, onChange: value => update('api', 'dailyTokenBudget', value),
+          }),
+          h(Row, { last: !(apiOn && status && status.apiAvailable === false) },
+            h(LabelBlock, { label: tr('overCap'), hint: tr('overCapHint') }),
+            h('div', { style: styles.control },
+              h(Segmented, {
+                value: form.api.overCap,
+                onChange: value => update('api', 'overCap', value),
+                options: [
+                  { value: 'queue', label: tr('overCapQueue') },
+                  { value: 'skip', label: tr('overCapSkip') },
+                ],
+              }))),
           apiOn && status && status.apiAvailable === false
-            ? h('div', { style: styles.callout }, tr('apiUnavailable'))
+            ? h(Callout, { tone: 'warn', label: tr('note') }, tr('apiUnavailable'))
             : null),
+
         h(Card, { title: tr('filter') },
-          h('div', { style: styles.row2 },
-            h(NumberField, { label: tr('minMessages'), value: form.filter.minMessages, onChange: value => update('filter', 'minMessages', value) }),
-            h(NumberField, { label: tr('minTokens'), value: form.filter.minTokens, step: 500, onChange: value => update('filter', 'minTokens', value) }))),
-        h(Card, { title: tr('queueTitle'), extra: pill(queueCount > 0, String(queueCount), String(queueCount)) },
-          h('div', { style: styles.hint }, tr('queueHint')),
+          h(NumberRow, {
+            label: tr('minMessages'), hint: tr('minMessagesHint'), unit: tr('unitMessages'),
+            value: form.filter.minMessages, onChange: value => update('filter', 'minMessages', value),
+          }),
+          h(NumberRow, {
+            label: tr('minTokens'), hint: tr('minTokensHint'), unit: 'tokens', step: 500, last: true,
+            value: form.filter.minTokens, onChange: value => update('filter', 'minTokens', value),
+          })),
+
+        h(Card, { title: tr('queueTitle'), meta: h(StatusPill, { on: queueCount > 0, onText: `${queueCount}`, offText: `0` }) },
+          h('div', { style: { ...styles.hint, padding: '10px 14px 2px' } }, tr('queueHint')),
           queueItems.length === 0
             ? h('div', { style: styles.emptyBox }, tr('queueEmpty'))
-            : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+            : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, padding: '10px 14px 2px' } },
               queueItems.map(item => h('div', { key: item.sessionId, style: styles.listRow },
                 h('span', { style: { fontWeight: 600 } }, String(item.sessionId).slice(0, 14)),
-                h('span', { style: styles.hint }, item.reason),
+                h('span', { style: styles.hint }, tr('queueReason', { reason: item.reason })),
                 h('span', { style: { ...styles.hint, marginLeft: 'auto' } }, new Date(item.at).toLocaleString())))),
           h('div', { style: styles.actionsBar },
             h('button', {
@@ -693,36 +833,36 @@ window.__ModuleLoader__.load({
                 }
               },
             }, tr('queueProcess')))),
-        h(Card, {
-          title: tr('usage'),
-          extra: h('span', { style: styles.hint }, tr('localZero')),
-        },
+
+        h(Card, { title: tr('usage'), meta: h('span', { style: styles.hint }, tr('localZero')) },
           h('div', { style: styles.usageGrid },
             usageCard(tr('usageHour'), usage.hour),
             usageCard(tr('usageDay'), usage.day),
             usageCard(tr('usageWeek'), usage.week),
-            usageCard(tr('usageMonth'), usage.month),
-            custom ? usageCard(tr('usageCustom'), custom) : null),
-          h('div', { style: styles.row2 },
-            h('label', { style: styles.fieldWide },
-              h('span', { style: styles.label }, tr('from')),
-              h('input', {
-                style: styles.inputWide, type: 'datetime-local', value: range.from,
-                onChange: event => setRange(current => ({ ...current, from: event.target.value })),
-              })),
-            h('label', { style: styles.fieldWide },
-              h('span', { style: styles.label }, tr('to')),
-              h('input', {
-                style: styles.inputWide, type: 'datetime-local', value: range.to,
-                onChange: event => setRange(current => ({ ...current, to: event.target.value })),
-              })),
-            h('button', { style: styles.buttonSecondary, onClick: () => void applyRange() }, tr('apply'))),
-          h('div', { style: styles.hint }, tr('customHint')),
-          status ? h('div', { style: styles.hint }, tr('dataRoot'), ': ', status.dataRoot) : null),
-        failed ? h('div', { style: styles.callout }, failed) : null,
-        message ? h('div', { style: styles.ok }, message) : null,
-        h('div', { style: styles.actionsBar },
-          h('button', { style: styles.buttonPrimary, onClick: () => void save() }, tr('save'))))
+            usageCard(tr('usageMonth'), usage.month)),
+          custom ? h('div', { style: { ...styles.usageGrid, gridTemplateColumns: 'repeat(1, minmax(0,1fr))', paddingTop: 8 } },
+            usageCard(tr('usageCustom'), custom)) : null,
+          h('div', { style: { display: 'flex', alignItems: 'flex-end', gap: 10, flexWrap: 'wrap', padding: '12px 14px 4px' } },
+            h('label', { style: { display: 'flex', flexDirection: 'column', gap: 4 } },
+              h('span', { style: styles.unit }, tr('from')),
+              h('input', { style: styles.input, type: 'datetime-local', value: range.from,
+                onChange: event => setRange(current => ({ ...current, from: event.target.value })) })),
+            h('label', { style: { display: 'flex', flexDirection: 'column', gap: 4 } },
+              h('span', { style: styles.unit }, tr('to')),
+              h('input', { style: styles.input, type: 'datetime-local', value: range.to,
+                onChange: event => setRange(current => ({ ...current, to: event.target.value })) })),
+            h('button', { style: styles.buttonSecondary, onClick: () => void applyRange() }, tr('apply')),
+            custom ? null : h('span', { style: styles.unit }, tr('customHint'))),
+          h('div', { style: { padding: '0 14px 12px' } }, h('span', { style: styles.unit }, tr('rangeEmptyHint')))),
+
+        h('div', { style: styles.footer },
+          failed
+            ? h('span', { style: { ...styles.footerText, color: '#ffb3b3' } }, failed)
+            : message
+              ? h('span', { style: { ...styles.footerText, color: '#8fe0b1' } }, message)
+              : h('span', { style: styles.footerText }, tr('saveHint')),
+          h('button', { style: saving ? { ...styles.buttonPrimary, opacity: 0.7 } : styles.buttonPrimary, disabled: saving, onClick: () => void save() },
+            saving ? tr('saving') : tr('save'))))
     }
 
     return {
