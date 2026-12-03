@@ -37,7 +37,7 @@ window.__ModuleLoader__.load({
         failed: '读取失败：{message}',
         crash: '上次 DSH 没有正常退出，卷末已在本地恢复（0 token）。',
         crashAck: '知道了',
-        settingsLabel: '卷末 · Colophon',
+        settingsLabel: '卷末 Colophon',
         settingsIntro: '规则引擎只读本地日志，不调用模型、不花 token；API 摘要为可选项。',
         engine: '摘要引擎',
         engineRules: '本地规则（0 token）',
@@ -85,6 +85,22 @@ window.__ModuleLoader__.load({
         queueRun: '队列已处理',
         apiUnavailable: '当前环境没有可用的模型服务（llm）：API 引擎会回退到本地 rules 摘要，并把它放进待确认队列。',
         statusFailed: '状态读取失败',
+        basicTitle: '基本设置',
+        statusOn: '已启用',
+        statusOff: '已暂停',
+        settingsSubtitle: '把每次对话的最终结论留在本地；重开会话时先看结论，不必重读整段历史。',
+        saveHint: '保存后立即生效，无需重启。',
+        enabledHint: '关闭后不再采集新会话；已有摘要仍可查看。',
+        engineHint: 'rules 完全本地，0 token；api 每次生成会调用模型，并受下方预算限制。',
+        onIdleHint: '智能体停止后几秒内写出摘要。',
+        onSwitchHint: '在另一个会话里开始输入时，先总结上一个会话。',
+        apiOn: '已开启',
+        apiOff: '未开启',
+        apply: '查询',
+        rangeInvalid: '时间范围无效（开始时间需早于结束时间）。',
+        customHint: '结束时间留空表示到当前时刻。',
+        queueHint: '这些会话在花费 token 前等待你确认。',
+        save: '保存修改',
       },
       en: {
         chip: 'Colophon',
@@ -150,6 +166,22 @@ window.__ModuleLoader__.load({
         queueRun: 'Queue processed',
         apiUnavailable: 'No model service (llm) is available here: the API engine falls back to local rules digests and queues the session for confirmation.',
         statusFailed: 'Status unavailable',
+        basicTitle: 'Basics',
+        statusOn: 'Enabled',
+        statusOff: 'Paused',
+        settingsSubtitle: 'Keep every conversation’s final conclusion locally. Reopen a session and read the conclusion first — no need to replay the whole history.',
+        saveHint: 'Changes take effect immediately after saving.',
+        enabledHint: 'When off, new sessions are no longer captured; existing digests stay readable.',
+        engineHint: 'Local rules cost 0 tokens. The API engine calls a model per digest and is capped by the budgets below.',
+        onIdleHint: 'Write the digest a few seconds after the agent stops.',
+        onSwitchHint: 'Summarize the previous session when you start typing in another one.',
+        apiOn: 'On',
+        apiOff: 'Off',
+        apply: 'Apply',
+        rangeInvalid: 'Pick a valid time range (from ≤ to).',
+        customHint: 'Leave the end empty to use the current moment.',
+        queueHint: 'Sessions waiting for your confirmation before spending tokens.',
+        save: 'Save changes',
       },
     }
 
@@ -222,6 +254,82 @@ window.__ModuleLoader__.load({
       cardValue: { fontSize: 15, fontWeight: 600, marginTop: 2 },
       warn: { color: '#ffd27a', fontSize: 11 },
       ok: { color: '#4cc38a', fontSize: 11 },
+
+      // ---- Settings page ----
+      page: { display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13, maxWidth: 760, paddingBottom: 8, lineHeight: 1.5 },
+      headCard: {
+        display: 'flex', flexDirection: 'column', gap: 6, padding: '18px 20px', borderRadius: 14,
+        border: '1px solid rgba(255,255,255,0.08)',
+        background: 'linear-gradient(135deg, rgba(79,124,255,0.12), rgba(255,255,255,0.02) 62%)',
+      },
+      headTitle: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 17, fontWeight: 650 },
+      headSub: { fontSize: 12.5, lineHeight: 1.6, opacity: 0.7, maxWidth: 560 },
+      pill: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 22, padding: '0 10px', borderRadius: 999, fontSize: 11.5, fontWeight: 600, whiteSpace: 'nowrap' },
+      pillOn: { background: 'rgba(76,195,138,0.14)', color: '#6fe0a8', border: '1px solid rgba(76,195,138,0.3)' },
+      pillOff: { background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.62)', border: '1px solid rgba(255,255,255,0.12)' },
+      card2: {
+        display: 'flex', flexDirection: 'column', gap: 12, padding: '16px 18px', borderRadius: 14,
+        border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.028)',
+      },
+      cardHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+      cardTitle: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 650 },
+      accentBar: { width: 3, height: 14, borderRadius: 2, background: '#4f7cff', display: 'inline-block' },
+      hint: { fontSize: 12, lineHeight: 1.6, opacity: 0.6 },
+      switchRow: {
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14,
+        padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.07)',
+        background: 'rgba(0,0,0,0.16)', cursor: 'pointer', minHeight: 46, boxSizing: 'border-box',
+      },
+      switchRowOn: { borderColor: 'rgba(79,124,255,0.45)', background: 'rgba(79,124,255,0.1)' },
+      switchTrack: {
+        position: 'relative', flex: '0 0 auto', width: 38, height: 22, borderRadius: 999,
+        background: 'rgba(255,255,255,0.18)', transition: 'background 120ms ease',
+      },
+      switchTrackOn: { background: '#4f7cff' },
+      switchKnob: {
+        position: 'absolute', top: 3, left: 3, width: 16, height: 16, borderRadius: 999,
+        background: '#fff', transition: 'transform 120ms ease', boxShadow: '0 1px 3px rgba(0,0,0,0.4)',
+      },
+      switchKnobOn: { transform: 'translateX(16px)' },
+      callout: {
+        display: 'flex', gap: 8, padding: '10px 12px', borderRadius: 10,
+        border: '1px solid rgba(255,210,122,0.28)', background: 'rgba(255,210,122,0.08)',
+        color: '#ffd27a', fontSize: 12, lineHeight: 1.55,
+      },
+      fieldWide: { display: 'flex', flexDirection: 'column', gap: 5, minWidth: 150, flex: '1 1 150px', maxWidth: 300 },
+      inputWide: {
+        background: 'rgba(0,0,0,0.3)', color: 'inherit', border: '1px solid rgba(255,255,255,0.14)',
+        borderRadius: 8, height: 34, padding: '0 10px', fontSize: 13, width: '100%', boxSizing: 'border-box',
+      },
+      row2: { display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' },
+      actionsBar: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10, paddingTop: 2 },
+      buttonPrimary: {
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+        height: 36, minWidth: 104, padding: '0 18px', borderRadius: 9,
+        border: '1px solid rgba(79,124,255,0.9)', background: '#4f7cff', color: '#fff',
+        fontSize: 13, fontWeight: 650, cursor: 'pointer', boxShadow: '0 2px 10px rgba(79,124,255,0.35)',
+      },
+      buttonSecondary: {
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+        height: 36, minWidth: 84, padding: '0 14px', borderRadius: 9,
+        border: '1px solid rgba(255,255,255,0.22)', background: 'rgba(255,255,255,0.05)',
+        color: 'inherit', fontSize: 13, fontWeight: 550, cursor: 'pointer',
+      },
+      buttonDisabled: { opacity: 0.45, cursor: 'not-allowed', boxShadow: 'none' },
+      usageGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 },
+      usageCard: {
+        display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 14px', borderRadius: 12,
+        border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(0,0,0,0.18)',
+      },
+      usageValue: { fontSize: 19, fontWeight: 650, letterSpacing: '-0.01em' },
+      listRow: {
+        display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
+        padding: '8px 10px', borderRadius: 8, background: 'rgba(0,0,0,0.16)', fontSize: 12,
+      },
+      emptyBox: {
+        padding: '14px 12px', borderRadius: 10, border: '1px dashed rgba(255,255,255,0.16)',
+        color: 'rgba(255,255,255,0.5)', fontSize: 12, textAlign: 'center',
+      },
     }
 
     /** Read/persist the crash banner acknowledgement. */
@@ -333,21 +441,21 @@ window.__ModuleLoader__.load({
             : digest?.markdown ? h('pre', { style: styles.pre }, digest.markdown)
               : h('div', { style: styles.muted }, tr('empty')),
         h('div', { style: styles.actions },
-          h('button', { style: styles.button, onClick: () => void generate(), disabled: loading },
+          h('button', { style: styles.buttonPrimary, onClick: () => void generate(), disabled: loading },
             digest ? tr('regenerate') : tr('generate')),
-          digest?.markdown ? h('button', { style: styles.button, onClick: () => void copy() }, copied ? tr('copied') : tr('copy')) : null,
-          digest?.markdown ? h('button', { style: styles.button, onClick: () => void download() }, tr('download')) : null,
-          h('button', { style: styles.button, onClick: () => setOpen(false) }, tr('close')))) : null
+          digest?.markdown ? h('button', { style: styles.buttonSecondary, onClick: () => void copy() }, copied ? tr('copied') : tr('copy')) : null,
+          digest?.markdown ? h('button', { style: styles.buttonSecondary, onClick: () => void download() }, tr('download')) : null,
+          h('button', { style: styles.buttonSecondary, onClick: () => setOpen(false) }, tr('close')))) : null
 
       return h(React.Fragment, null, h(CrashBanner), h('div', null, chip), panel)
     }
 
     /** One labelled number input bound to a form field. */
     function NumberField({ label, value, onChange, step }) {
-      return h('label', { style: styles.field },
+      return h('label', { style: styles.fieldWide },
         h('span', { style: styles.label }, label),
         h('input', {
-          style: styles.input,
+          style: styles.inputWide,
           type: 'number',
           step: step ?? 1,
           value: value ?? '',
@@ -362,11 +470,45 @@ window.__ModuleLoader__.load({
         h('span', null, label))
     }
 
+    /** One card section on the settings page. */
+    function Card({ title, extra, children }) {
+      return h('div', { style: styles.card2 },
+        h('div', { style: styles.cardHead },
+          h('div', { style: styles.cardTitle }, h('span', { style: styles.accentBar }), title),
+          extra ?? null),
+        children)
+    }
+
+    /** A full-row toggle: the whole row is the click target, the knob is obvious. */
+    function SwitchRow({ label, hint, checked, onChange }) {
+      const on = checked === true
+      const toggle = () => onChange(!on)
+      return h('div', {
+        role: 'switch',
+        'aria-checked': on,
+        tabIndex: 0,
+        style: on ? { ...styles.switchRow, ...styles.switchRowOn } : styles.switchRow,
+        onClick: toggle,
+        onKeyDown: event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            toggle()
+          }
+        },
+      },
+        h('div', { style: { display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 } },
+          h('span', { style: { fontSize: 13 } }, label),
+          hint ? h('span', { style: styles.hint }, hint) : null),
+        h('div', { style: on ? { ...styles.switchTrack, ...styles.switchTrackOn } : styles.switchTrack },
+          h('div', { style: on ? { ...styles.switchKnob, ...styles.switchKnobOn } : styles.switchKnob })))
+    }
+
     /** Settings page section: engine, triggers, API budget and usage cards. */
     function ColophonSettings() {
       const [form, setForm] = useState(null)
       const [status, setStatus] = useState(null)
       const [custom, setCustom] = useState(null)
+      const [range, setRange] = useState({ from: '', to: '' })
       const [message, setMessage] = useState('')
       const [failed, setFailed] = useState('')
 
@@ -426,6 +568,19 @@ window.__ModuleLoader__.load({
         } catch { setCustom(null) }
       }
 
+      const applyRange = () => {
+        const from = Date.parse(range.from)
+        const to = range.to === '' ? Date.now() : Date.parse(range.to)
+        if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) {
+          setFailed(tr('rangeInvalid'))
+          setMessage('')
+          return
+        }
+        setFailed('')
+        setCustom(null)
+        void loadCustom(from, to)
+      }
+
       if (!form) {
         return h('div', { style: styles.section },
           h(CrashBanner),
@@ -433,72 +588,100 @@ window.__ModuleLoader__.load({
       }
 
       const usage = status?.usage ?? {}
-      const card = (label, range) => h('div', { style: styles.card },
+      const usageCard = (label, range) => h('div', { style: styles.usageCard },
         h('div', { style: styles.label }, label),
-        h('div', { style: styles.cardValue }, money(range?.costCNY)),
-        h('div', { style: styles.muted }, tr('tokensLabel', { tokens: integer(range?.tokens) }), ' · ', tr('calls', { count: range?.calls ?? 0 })))
+        h('div', { style: styles.usageValue }, money(range?.costCNY)),
+        h('div', { style: styles.hint }, tr('tokensLabel', { tokens: integer(range?.tokens) }), ' · ', tr('calls', { count: range?.calls ?? 0 })))
 
-      return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13 } },
+      const queueItems = status?.queueItems ?? []
+      const queueCount = Number(status?.queueCount ?? status?.queue ?? 0) || 0
+      const enabled = form.enabled === true
+      const apiOn = form.engine === 'api'
+      const pill = (on, onText, offText) => h('span', { style: on ? { ...styles.pill, ...styles.pillOn } : { ...styles.pill, ...styles.pillOff } },
+        h('span', { style: { width: 6, height: 6, borderRadius: 999, background: on ? '#6fe0a8' : 'rgba(255,255,255,0.4)' } }),
+        on ? onText : offText)
+
+      return h('div', { style: styles.page },
         h(CrashBanner),
-        h('div', { style: styles.muted }, tr('settingsIntro')),
-        h('div', { style: styles.section },
-          h(Check, { label: tr('enabled'), checked: form.enabled, onChange: value => updateTop('enabled', value) }),
-          h('label', { style: styles.field },
-            h('span', { style: styles.label }, tr('engine')),
-            h('select', { style: styles.input, value: form.engine, onChange: event => updateTop('engine', event.target.value) },
-              h('option', { value: 'rules' }, tr('engineRules')),
-              h('option', { value: 'api' }, tr('engineApi'))))),
-        h('div', { style: styles.section },
-          h('div', { style: styles.sectionTitle }, tr('triggers')),
-          h(Check, { label: tr('onIdle'), checked: form.triggers.onIdle, onChange: value => update('triggers', 'onIdle', value) }),
-          h(Check, { label: tr('onSwitch'), checked: form.triggers.onSwitch, onChange: value => update('triggers', 'onSwitch', value) }),
-          h(Check, { label: tr('closeBatch'), checked: form.triggers.closeBatch, onChange: value => update('triggers', 'closeBatch', value) }),
-          h('div', { style: styles.warn }, tr('closeBatchWarn')),
+        h('div', { style: styles.headCard },
+          h('div', { style: styles.headTitle },
+            '卷末 · Colophon',
+            pill(enabled, tr('statusOn'), tr('statusOff'))),
+          h('div', { style: styles.headSub }, tr('settingsSubtitle')),
+          h('div', { style: styles.hint }, tr('saveHint'))),
+        h(Card, { title: tr('basicTitle') },
+          h(SwitchRow, {
+            label: tr('enabled'), hint: tr('enabledHint'), checked: enabled,
+            onChange: value => updateTop('enabled', value),
+          }),
+          h('div', { style: styles.row2 },
+            h('label', { style: styles.fieldWide },
+              h('span', { style: styles.label }, tr('engine')),
+              h('select', { style: styles.inputWide, value: form.engine, onChange: event => updateTop('engine', event.target.value) },
+                h('option', { value: 'rules' }, tr('engineRules')),
+                h('option', { value: 'api' }, tr('engineApi')))),
+            h('div', { style: { ...styles.hint, flex: '1 1 240px', paddingBottom: 6 } }, tr('engineHint')))),
+        h(Card, { title: tr('triggers') },
+          h(SwitchRow, {
+            label: tr('onIdle'), hint: tr('onIdleHint'), checked: form.triggers.onIdle === true,
+            onChange: value => update('triggers', 'onIdle', value),
+          }),
+          h(SwitchRow, {
+            label: tr('onSwitch'), hint: tr('onSwitchHint'), checked: form.triggers.onSwitch === true,
+            onChange: value => update('triggers', 'onSwitch', value),
+          }),
+          h(SwitchRow, {
+            label: tr('closeBatch'), checked: form.triggers.closeBatch === true,
+            onChange: value => update('triggers', 'closeBatch', value),
+          }),
+          h('div', { style: styles.callout }, tr('closeBatchWarn')),
           h(NumberField, {
             label: tr('closeBatchMax'), value: form.triggers.closeBatchMaxSessions, step: 1,
             onChange: value => update('triggers', 'closeBatchMaxSessions', value),
           })),
-        h('div', { style: styles.section },
-          h('div', { style: styles.sectionTitle }, tr('apiSection')),
-          h('div', { style: styles.muted }, tr('apiNote')),
-          h('div', { style: styles.row },
-            h('label', { style: styles.field, key: 'provider' },
+        h(Card, {
+          title: tr('apiSection'),
+          extra: pill(apiOn, tr('apiOn'), tr('apiOff')),
+        },
+          h('div', { style: styles.hint }, tr('apiNote')),
+          h('div', { style: styles.row2 },
+            h('label', { style: styles.fieldWide },
               h('span', { style: styles.label }, tr('provider')),
-              h('input', { style: styles.input, value: form.api.provider, placeholder: 'deepseek', onChange: event => update('api', 'provider', event.target.value) })),
-            h('label', { style: styles.field, key: 'model' },
+              h('input', { style: styles.inputWide, value: form.api.provider, placeholder: 'deepseek', onChange: event => update('api', 'provider', event.target.value) })),
+            h('label', { style: styles.fieldWide },
               h('span', { style: styles.label }, tr('model')),
-              h('input', { style: styles.input, value: form.api.model, onChange: event => update('api', 'model', event.target.value) }))),
-          h('div', { style: styles.row },
+              h('input', { style: styles.inputWide, value: form.api.model, onChange: event => update('api', 'model', event.target.value) }))),
+          h('div', { style: styles.row2 },
             h(NumberField, { label: tr('priceIn'), value: form.api.priceInCNYPerM, step: 0.1, onChange: value => update('api', 'priceInCNYPerM', value) }),
             h(NumberField, { label: tr('priceOut'), value: form.api.priceOutCNYPerM, step: 0.1, onChange: value => update('api', 'priceOutCNYPerM', value) })),
-          h('div', { style: styles.row },
+          h('div', { style: styles.row2 },
             h(NumberField, { label: tr('perSummaryCap'), value: form.api.maxCostPerSummaryCNY, step: 0.01, onChange: value => update('api', 'maxCostPerSummaryCNY', value) }),
             h(NumberField, { label: tr('dailyBudget'), value: form.api.dailyTokenBudget, step: 1000, onChange: value => update('api', 'dailyTokenBudget', value) }),
-            h('label', { style: styles.field, key: 'overCap' },
+            h('label', { style: styles.fieldWide },
               h('span', { style: styles.label }, tr('overCap')),
-              h('select', { style: styles.input, value: form.api.overCap, onChange: event => update('api', 'overCap', event.target.value) },
+              h('select', { style: styles.inputWide, value: form.api.overCap, onChange: event => update('api', 'overCap', event.target.value) },
                 h('option', { value: 'queue' }, tr('overCapQueue')),
-                h('option', { value: 'skip' }, tr('overCapSkip')))))),
-        h('div', { style: styles.section },
-          h('div', { style: styles.sectionTitle }, tr('filter')),
-          h('div', { style: styles.row },
+                h('option', { value: 'skip' }, tr('overCapSkip'))))),
+          apiOn && status && status.apiAvailable === false
+            ? h('div', { style: styles.callout }, tr('apiUnavailable'))
+            : null),
+        h(Card, { title: tr('filter') },
+          h('div', { style: styles.row2 },
             h(NumberField, { label: tr('minMessages'), value: form.filter.minMessages, onChange: value => update('filter', 'minMessages', value) }),
             h(NumberField, { label: tr('minTokens'), value: form.filter.minTokens, step: 500, onChange: value => update('filter', 'minTokens', value) }))),
-        form.engine === 'api' && status && status.apiAvailable === false
-          ? h('div', { style: styles.warn }, tr('apiUnavailable'))
-          : null,
-        h('div', { style: styles.section },
-          h('div', { style: styles.sectionTitle }, tr('queueTitle'), ' · ',
-            h('span', { style: styles.muted }, String(status?.queueCount ?? status?.queue ?? 0))),
-          (status?.queueItems ?? []).length === 0
-            ? h('div', { style: styles.muted }, tr('queueEmpty'))
-            : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 4 } },
-              status.queueItems.map(item => h('div', { key: item.sessionId, style: styles.muted },
-                item.sessionId, ' · ', item.reason, ' · ', new Date(item.at).toLocaleString()))),
-          h('div', { style: styles.actions },
+        h(Card, { title: tr('queueTitle'), extra: pill(queueCount > 0, String(queueCount), String(queueCount)) },
+          h('div', { style: styles.hint }, tr('queueHint')),
+          queueItems.length === 0
+            ? h('div', { style: styles.emptyBox }, tr('queueEmpty'))
+            : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+              queueItems.map(item => h('div', { key: item.sessionId, style: styles.listRow },
+                h('span', { style: { fontWeight: 600 } }, String(item.sessionId).slice(0, 14)),
+                h('span', { style: styles.hint }, item.reason),
+                h('span', { style: { ...styles.hint, marginLeft: 'auto' } }, new Date(item.at).toLocaleString())))),
+          h('div', { style: styles.actionsBar },
             h('button', {
-              style: styles.button,
-              disabled: (status?.queueCount ?? 0) === 0,
+              style: queueCount === 0 ? { ...styles.buttonSecondary, ...styles.buttonDisabled } : styles.buttonSecondary,
+              disabled: queueCount === 0,
               onClick: async () => {
                 setFailed('')
                 try {
@@ -510,29 +693,36 @@ window.__ModuleLoader__.load({
                 }
               },
             }, tr('queueProcess')))),
-        h('div', { style: styles.section },
-          h('div', { style: styles.sectionTitle }, tr('usage'), ' · ', h('span', { style: styles.ok }, tr('localZero'))),
-          h('div', { style: styles.cards },
-            card(tr('usageHour'), usage.hour),
-            card(tr('usageDay'), usage.day),
-            card(tr('usageWeek'), usage.week),
-            card(tr('usageMonth'), usage.month),
-            custom ? card(tr('usageCustom'), custom) : null),
-          h('div', { style: styles.row },
-            h('label', { style: styles.field },
+        h(Card, {
+          title: tr('usage'),
+          extra: h('span', { style: styles.hint }, tr('localZero')),
+        },
+          h('div', { style: styles.usageGrid },
+            usageCard(tr('usageHour'), usage.hour),
+            usageCard(tr('usageDay'), usage.day),
+            usageCard(tr('usageWeek'), usage.week),
+            usageCard(tr('usageMonth'), usage.month),
+            custom ? usageCard(tr('usageCustom'), custom) : null),
+          h('div', { style: styles.row2 },
+            h('label', { style: styles.fieldWide },
               h('span', { style: styles.label }, tr('from')),
-              h('input', { style: styles.input, type: 'datetime-local', onChange: event => {
-                const from = Date.parse(event.target.value)
-                const to = Date.now()
-                setCustom(null)
-                void loadCustom(from, to)
-              } }))),
-          status ? h('div', { style: styles.muted },
-            tr('dataRoot'), ': ', status.dataRoot, ' · ', tr('queue'), ': ', status.queue ?? 0) : null),
-        failed ? h('div', { style: styles.warn }, failed) : null,
+              h('input', {
+                style: styles.inputWide, type: 'datetime-local', value: range.from,
+                onChange: event => setRange(current => ({ ...current, from: event.target.value })),
+              })),
+            h('label', { style: styles.fieldWide },
+              h('span', { style: styles.label }, tr('to')),
+              h('input', {
+                style: styles.inputWide, type: 'datetime-local', value: range.to,
+                onChange: event => setRange(current => ({ ...current, to: event.target.value })),
+              })),
+            h('button', { style: styles.buttonSecondary, onClick: () => void applyRange() }, tr('apply'))),
+          h('div', { style: styles.hint }, tr('customHint')),
+          status ? h('div', { style: styles.hint }, tr('dataRoot'), ': ', status.dataRoot) : null),
+        failed ? h('div', { style: styles.callout }, failed) : null,
         message ? h('div', { style: styles.ok }, message) : null,
-        h('div', { style: styles.actions },
-          h('button', { style: styles.button, onClick: () => void save() }, tr('save'))))
+        h('div', { style: styles.actionsBar },
+          h('button', { style: styles.buttonPrimary, onClick: () => void save() }, tr('save'))))
     }
 
     return {
