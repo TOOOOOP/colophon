@@ -55,8 +55,9 @@ test('buildDigest extracts goal, conclusion, steps, files, commands, risks', () 
   assert.equal(digest.goal, '给插件取名并实现')
   assert.equal(digest.conclusion, '最终名字定为 Colophon。')
   assert.deepEqual(digest.nextSteps, ['写 P1 host 实现', '补 P2 客户端卡片'])
-  assert.ok(digest.done.includes('写入 /tmp/a.js'))
+  assert.ok(digest.done.includes('修改 /tmp/a.js'))
   assert.ok(digest.done.includes('运行 node --test'))
+  assert.deepEqual(digest.writes, ['/tmp/a.js'])
   assert.ok(digest.risks.includes('工具 bash 报错：exit 1'))
   assert.ok(digest.risks.some(item => item.startsWith('注意：')))
   assert.equal(digest.updatedAt, 5_000)
@@ -73,4 +74,25 @@ test('renderDigest omits empty sections and is deterministic', () => {
   assert.doesNotMatch(markdown, /## 已完成/u)
   assert.doesNotMatch(markdown, /## 风险与注意/u)
   assert.match(markdown, /## 下一步/u)
+})
+
+test('conclusionOf prefers the last paragraph that reports completion', () => {
+  assert.equal(conclusionOf('分析中。\n\n已经完成 P1 的全部检查。\n\n谢谢。'), '已经完成 P1 的全部检查。')
+})
+
+test('buildDigest extracts decisions and unchecked todos', () => {
+  const digest = buildDigest(checkpoint({
+    assistantText: [
+      '## 决策',
+      '',
+      '- 采用 rules 为默认引擎，因为 0 token',
+      '',
+      '## 下一步',
+      '',
+      '- [ ] 补 P2 客户端卡片',
+    ].join('\n'),
+  }), { now: 5_000 })
+  assert.deepEqual(digest.decisions, ['采用 rules 为默认引擎，因为 0 token'])
+  assert.deepEqual(digest.nextSteps, ['补 P2 客户端卡片'])
+  assert.match(digest.markdown, /## 决策/u)
 })

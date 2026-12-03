@@ -31,6 +31,7 @@ window.__ModuleLoader__.load({
         regenerate: '重新生成',
         copy: '复制 Markdown',
         copied: '已复制',
+        download: '下载 Markdown',
         close: '关闭',
         loading: '读取中…',
         failed: '读取失败：{message}',
@@ -95,6 +96,7 @@ window.__ModuleLoader__.load({
         regenerate: 'Regenerate',
         copy: 'Copy Markdown',
         copied: 'Copied',
+        download: 'Download',
         close: 'Close',
         loading: 'Loading…',
         failed: 'Failed: {message}',
@@ -298,6 +300,19 @@ window.__ModuleLoader__.load({
         } catch { /* clipboard denied */ }
       }, [digest])
 
+      const download = useCallback(() => {
+        if (!digest?.markdown) return
+        try {
+          const blob = new Blob([digest.markdown], { type: 'text/markdown;charset=utf-8' })
+          const url = URL.createObjectURL(blob)
+          const anchor = document.createElement('a')
+          anchor.href = url
+          anchor.download = `colophon-${String(sessionId).slice(0, 8)}.md`
+          anchor.click()
+          setTimeout(() => URL.revokeObjectURL(url), 1000)
+        } catch { /* download blocked */ }
+      }, [digest, sessionId])
+
       // The hero (new session) has no history yet; keep it clean.
       if (variant === 'hero' || !sessionId) return null
 
@@ -321,6 +336,7 @@ window.__ModuleLoader__.load({
           h('button', { style: styles.button, onClick: () => void generate(), disabled: loading },
             digest ? tr('regenerate') : tr('generate')),
           digest?.markdown ? h('button', { style: styles.button, onClick: () => void copy() }, copied ? tr('copied') : tr('copy')) : null,
+          digest?.markdown ? h('button', { style: styles.button, onClick: () => void download() }, tr('download')) : null,
           h('button', { style: styles.button, onClick: () => setOpen(false) }, tr('close')))) : null
 
       return h(React.Fragment, null, h(CrashBanner), h('div', null, chip), panel)

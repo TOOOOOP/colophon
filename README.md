@@ -91,9 +91,17 @@ usage.jsonl              API 调用账本（rules 引擎不写）
 
 - `session/event` 采集 → 每会话尾部状态（用户原文、最新回复、文件足迹、命令、工具错误）
 - 每轮 checkpoint（原子写）+ 30s 周期落盘 + `process.on('exit')` 同步落盘
-- `rules` 摘要引擎（Markdown，含 目标/结论/已完成/下一步/风险）
+- `rules` 摘要引擎（Markdown，含 目标/结论/决策/涉及文件/已完成/下一步/风险）
 - 崩溃检测（`lifecycle.json`）与启动时本地回填（`sessionPersistence.open(id,'read')`）
 - 用量账本（token + 人民币，支持 时/日/周/月/自定义 窗口）
+
+## 0.2.0（摘要质量与配置安全）
+
+- `rules` 提取升级：`## 决策` 小节、最后一条「已完成…」段落优先作结论、`- [ ]` 待办自动进下一步、写入文件单列「涉及文件」、规则版本号（旧摘要启动时自动重建）
+- 凭据脱敏：`sk-*`、`ghp_*`、`AKIA*`、`Bearer …`、`password=…` 写入摘要前替换为 `[redacted]`
+- API 引擎更稳：兼容 JSON 对象回复（字段 goal/conclusion/decisions/done/nextSteps/risks/writes），Markdown 小节继续可用，缺失字段回退本地事实
+- 摘要面板新增「下载 Markdown」按钮（直接保存为 `.md` 文件）
+- 版本号 0.2.0；测试 38 项全绿
 
 ## 已实现（P2 · 客户端）
 
