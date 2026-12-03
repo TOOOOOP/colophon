@@ -1,6 +1,6 @@
 {
   "name": "dsh-colophon",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Colophon（卷末）— keep a local, token-free conclusion digest for every conversation, so reopening an old session starts from its final state instead of its full history.",
   "documentation": "README.md",
   "license": "MIT",
