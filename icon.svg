@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Colophon mark: a closed manuscript with a curled lower corner and ink drop. -->
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="#1f2128"/>
+  <path d="M20 18h19a7 7 0 0 1 7 7v21H27a7 7 0 0 1-7-7V18z" fill="none" stroke="#e8d6a8" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M46 46c4 0 6-2 6-6" fill="none" stroke="#e8d6a8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M26 27h13M26 33h10" stroke="#e8d6a8" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="40.5" cy="40.5" r="3" fill="#e8d6a8"/>
+</svg>

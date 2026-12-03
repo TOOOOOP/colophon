@@ -1,0 +1,5 @@
+# Bundle patch layer: mount the host half. The client half (composer card,
+# settings page, recovery banner) is added in P2 via `dsh.client.inject`.
+- insert:
+    - id: colophon
+      name: dsh-colophon
