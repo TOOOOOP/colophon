@@ -23,8 +23,8 @@ window.__ModuleLoader__.load({
     const DICT = {
       zh: {
         chip: '卷末',
-        chipReady: '卷末 · 已就绪',
-        chipEmpty: '卷末 · 待生成',
+        chipReady: '卷末摘要',
+        chipEmpty: '生成卷末摘要',
         panelTitle: '卷末',
         empty: '这条会话还没有卷末：对话太短，或者还没生成。',
         generate: '立即生成',
@@ -87,6 +87,13 @@ window.__ModuleLoader__.load({
         queueRun: '队列已处理',
         apiUnavailable: '当前环境没有可用的模型服务（llm）：API 引擎会回退到本地 rules 摘要，并把它放进待确认队列。',
         statusFailed: '状态读取失败',
+        sectionsTitle: '摘要区块',
+        sectionsHint: '总结里会出现哪些区块，按需勾选；区块越多，内容越长。',
+        secGoal: '目标', secConclusion: '结论', secDecisions: '决策', secFiles: '涉及文件',
+        secProgress: '完成情况', secNextSteps: '下一步', secRisks: '风险与注意', secKeywords: '关键词', secQuestions: '待确认问题',
+        secGoalHint: '用户最终想要什么', secConclusionHint: '当前状态与结论', secDecisionsHint: '关键决定及理由',
+        secFilesHint: '被修改的文件', secProgressHint: '已确认完成的事（中间动作）', secNextStepsHint: '还没做完的事',
+        secRisksHint: '报错、限制与未验证假设', secKeywordsHint: '便于检索的短词', secQuestionsHint: '仍需确认的问题',
         basicTitle: '基本设置',
         statusOn: '已启用',
         statusOff: '已暂停',
@@ -118,8 +125,8 @@ window.__ModuleLoader__.load({
       },
       en: {
         chip: 'Colophon',
-        chipReady: 'Colophon · ready',
-        chipEmpty: 'Colophon · pending',
+        chipReady: 'Colophon summary',
+        chipEmpty: 'Generate summary',
         panelTitle: 'Colophon',
         empty: 'No digest yet for this session: the conversation is short or nothing was generated.',
         generate: 'Generate now',
@@ -182,6 +189,13 @@ window.__ModuleLoader__.load({
         queueRun: 'Queue processed',
         apiUnavailable: 'No model service (llm) is available here: the API engine falls back to local rules digests and queues the session for confirmation.',
         statusFailed: 'Status unavailable',
+        sectionsTitle: 'Summary blocks',
+        sectionsHint: 'Pick the blocks that appear in the digest; more blocks make it longer.',
+        secGoal: 'Goal', secConclusion: 'Conclusion', secDecisions: 'Decisions', secFiles: 'Files',
+        secProgress: 'Progress', secNextSteps: 'Next steps', secRisks: 'Risks', secKeywords: 'Keywords', secQuestions: 'Open questions',
+        secGoalHint: 'what the user ultimately wants', secConclusionHint: 'current state and result', secDecisionsHint: 'key decisions and why',
+        secFilesHint: 'files that were changed', secProgressHint: 'confirmed completed work', secNextStepsHint: 'what is left to do',
+        secRisksHint: 'errors, limits, unverified guesses', secKeywordsHint: 'short search terms', secQuestionsHint: 'questions needing confirmation',
         basicTitle: 'Basics',
         statusOn: 'Enabled',
         statusOff: 'Paused',
@@ -239,21 +253,33 @@ window.__ModuleLoader__.load({
 
     const styles = {
       chip: {
-        display: 'inline-flex', alignItems: 'center', gap: 6, padding: '2px 10px',
-        border: '1px solid rgba(255,255,255,0.18)', borderRadius: 999, background: 'transparent',
-        color: 'inherit', cursor: 'pointer', fontSize: 12, lineHeight: '18px', height: 24,
+        display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 12px', height: 28,
+        border: '1px solid var(--dsw-alias-border-l2, rgba(0,0,0,0.14))', borderRadius: 8,
+        background: 'var(--dsw-alias-bg-layer-2, #f2f3f5)',
+        color: 'var(--dsw-alias-label-primary, #1f2329)', cursor: 'pointer', fontSize: 13, fontWeight: 500,
+      },
+      chipOn: {
+        border: '1px solid var(--dsw-alias-button-primary-fill, #4d6bfe)',
+        background: 'color-mix(in srgb, var(--dsw-alias-button-primary-fill, #4d6bfe) 12%, transparent)',
       },
       dot: { width: 7, height: 7, borderRadius: 999, background: '#4cc38a', display: 'inline-block' },
       dotEmpty: { width: 7, height: 7, borderRadius: 999, background: 'rgba(255,255,255,0.35)', display: 'inline-block' },
       panel: {
         position: 'fixed', right: 16, bottom: 96, width: 380, maxWidth: 'calc(100vw - 32px)',
         maxHeight: '62vh', overflow: 'auto', zIndex: 60, padding: 14,
-        background: 'rgba(28,30,36,0.98)', color: '#e8e8e8',
-        border: '1px solid rgba(255,255,255,0.14)', borderRadius: 12,
-        boxShadow: '0 12px 40px rgba(0,0,0,0.45)', fontSize: 12, lineHeight: 1.55,
+        background: 'var(--dsw-alias-bg-layer-2, #ffffff)',
+        color: 'var(--dsw-alias-label-primary, #1f2329)',
+        border: '1px solid var(--dsw-alias-border-l2, rgba(0,0,0,0.12))', borderRadius: 12,
+        boxShadow: '0 12px 40px rgba(0,0,0,0.22)', fontSize: 13, lineHeight: 1.55,
       },
-      panelHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
-      title: { fontSize: 13, fontWeight: 600 },
+      panelHead: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 },
+      title: { fontSize: 15, fontWeight: 600, color: 'var(--dsw-alias-label-primary, #1f2329)' },
+      digestTitle: { fontSize: 13, fontWeight: 600, color: 'var(--dsw-alias-label-secondary, #4e5969)', marginBottom: 4 },
+      digestBlock: { marginTop: 4, paddingTop: 12, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(0,0,0,0.07))' },
+      digestBody: {
+        whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: 0, fontFamily: 'inherit',
+        fontSize: 13, lineHeight: 1.65, color: 'var(--dsw-alias-label-primary, #1f2329)',
+      },
       pre: { whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: 0, fontFamily: 'var(--dsh-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', fontSize: 11, lineHeight: 1.6 },
       actions: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' },
       button: {
@@ -417,6 +443,26 @@ window.__ModuleLoader__.load({
         }, tr('crashAck')))
     }
 
+    /** Split a rendered digest Markdown into titled blocks. */
+    function parseDigestBlocks(markdown) {
+      const out = []
+      let current = null
+      for (const raw of String(markdown ?? '').split('\n')) {
+        const line = raw.trimEnd()
+        if (line.startsWith('#')) {
+          const heading = line.replace(/^#+\s*/, '').trim()
+          if (!heading) continue
+          current = { heading, body: [] }
+          out.push(current)
+          continue
+        }
+        if (current) current.body.push(line)
+      }
+      return out
+        .map(block => ({ heading: block.heading, body: block.body.join('\n').trim() }))
+        .filter(block => block.body !== '' || /^(卷末|Colophon)/i.test(block.heading) === false)
+    }
+
     /** The chip + floating digest panel above the composer. */
     function ColophonDock(props) {
       const sessionId = props.sessionId
@@ -483,24 +529,29 @@ window.__ModuleLoader__.load({
       if (variant === 'hero' || !sessionId) return null
 
       const chip = h('button', {
-        style: styles.chip,
+        style: digest ? { ...styles.chip, ...styles.chipOn } : styles.chip,
         title: tr('panelTitle'),
         onClick: () => setOpen(current => !current),
       },
         h('span', { style: digest ? styles.dot : styles.dotEmpty }),
         h('span', null, digest ? tr('chipReady') : tr('chipEmpty')))
 
+      const blocks = digest?.markdown ? parseDigestBlocks(digest.markdown) : []
+
       const panel = open ? h('div', { style: styles.panel, role: 'dialog', 'aria-label': tr('panelTitle') },
         h('div', { style: styles.panelHead },
           h('span', { style: styles.title }, tr('panelTitle')),
-          h('span', { style: styles.muted }, digest?.updatedAt ? new Date(digest.updatedAt).toLocaleString() : '')),
+          h('span', { style: { ...styles.muted, marginRight: 'auto' } }, digest?.updatedAt ? new Date(digest.updatedAt).toLocaleString() : ''),
+          h('button', { style: { ...styles.buttonPrimary, minWidth: 92 }, onClick: () => void generate(), disabled: loading },
+            digest ? tr('regenerate') : tr('generate'))),
         loading ? h('div', { style: styles.muted }, tr('loading'))
           : error ? h('div', { style: styles.warn }, tr('failed', { message: error }))
-            : digest?.markdown ? h('pre', { style: styles.pre }, digest.markdown)
+            : blocks.length > 0
+              ? h('div', null, blocks.map((block, index) => h('div', { key: index, style: index === 0 ? null : styles.digestBlock },
+                h('div', { style: styles.digestTitle }, block.heading),
+                h('div', { style: styles.digestBody }, block.body))))
               : h('div', { style: styles.muted }, tr('empty')),
         h('div', { style: styles.actions },
-          h('button', { style: styles.buttonPrimary, onClick: () => void generate(), disabled: loading },
-            digest ? tr('regenerate') : tr('generate')),
           digest?.markdown ? h('button', { style: styles.buttonSecondary, onClick: () => void copy() }, copied ? tr('copied') : tr('copy')) : null,
           digest?.markdown ? h('button', { style: styles.buttonSecondary, onClick: () => void download() }, tr('download')) : null,
           h('button', { style: styles.buttonSecondary, onClick: () => setOpen(false) }, tr('close')))) : null
@@ -733,6 +784,19 @@ window.__ModuleLoader__.load({
         h('span', { style: { ...ui.pillDot, background: 'currentColor', opacity: on || count ? 1 : 0.6 } }),
         count ? onText : on ? onText : offText)
     }
+    /** Digest blocks the user can include, in presentation order. */
+    const SECTION_META = [
+      ['goal', 'secGoal', 'secGoalHint'],
+      ['conclusion', 'secConclusion', 'secConclusionHint'],
+      ['decisions', 'secDecisions', 'secDecisionsHint'],
+      ['files', 'secFiles', 'secFilesHint'],
+      ['progress', 'secProgress', 'secProgressHint'],
+      ['nextSteps', 'secNextSteps', 'secNextStepsHint'],
+      ['risks', 'secRisks', 'secRisksHint'],
+      ['keywords', 'secKeywords', 'secKeywordsHint'],
+      ['questions', 'secQuestions', 'secQuestionsHint'],
+    ]
+
     /** Settings page: native DSH layout (rows + hairlines) and token colors. */
     function ColophonSettings() {
       const [form, setForm] = useState(null)
@@ -770,6 +834,16 @@ window.__ModuleLoader__.load({
         setMessage('')
       }
 
+      const toggleSection = (id) => {
+        setForm(current => {
+          if (!current) return current
+          const list = Array.isArray(current.sections) ? current.sections : []
+          const next = list.includes(id) ? list.filter(item => item !== id) : [...list, id]
+          return { ...current, sections: next }
+        })
+        setMessage('')
+      }
+
       const save = async () => {
         if (!form) return
         setSaving(true)
@@ -777,6 +851,7 @@ window.__ModuleLoader__.load({
         try {
           const patch = {
             enabled: form.enabled, engine: form.engine,
+            sections: form.sections,
             api: form.api, triggers: form.triggers, filter: form.filter,
           }
           const value = await callHost('config', { method: 'POST', body: { patch } })
@@ -852,6 +927,18 @@ window.__ModuleLoader__.load({
                   { value: 'api', label: tr('engineApi'), hint: tr('engineApiHint') },
                 ],
               })))),
+
+        h(Group, { title: tr('sectionsTitle'), meta: `${(form.sections ?? []).length}/${SECTION_META.length}` },
+          h('div', { style: { paddingBottom: 4 } },
+            h('div', null,
+              SECTION_META.map(([id, labelKey, hintKey], index) => h(SwitchRow, {
+                key: id,
+                label: tr(labelKey),
+                hint: tr(hintKey),
+                checked: (form.sections ?? []).includes(id),
+                last: index === SECTION_META.length - 1,
+                onChange: () => toggleSection(id),
+              }))))),
 
         h(Group, { title: tr('triggers') },
           h(SwitchRow, {

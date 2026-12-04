@@ -42,9 +42,11 @@ export const Config = Schema.object({
     closeBatch: Schema.boolean().default(false),
     closeBatchMaxSessions: Schema.number().default(10),
   }),
+  /** Blocks shown in the digest, in the order the settings page lists them. */
+  sections: Schema.array(Schema.string()).default(['goal', 'conclusion', 'decisions', 'nextSteps', 'risks']),
   filter: Schema.object({
-    minMessages: Schema.number().default(20),
-    minTokens: Schema.number().default(4_000),
+    minMessages: Schema.number().default(2),
+    minTokens: Schema.number().default(100),
     maxAgeDays: Schema.number().default(30),
     sessionTypes: Schema.array(Schema.string()).default(['root']),
   }),

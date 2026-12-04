@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildDigest, conclusionOf, renderDigest, shouldSummarize } from '../lib/digest.js'
+import { DEFAULT_SECTIONS, buildDigest, conclusionOf, renderDigest, shouldSummarize } from '../lib/digest.js'
+import { sanitizeSettings } from '../lib/app.js'
 
 /** A checkpoint long enough to summarize. */
 function checkpoint(overrides = {}) {
@@ -38,7 +39,7 @@ function checkpoint(overrides = {}) {
 
 test('shouldSummarize applies both thresholds', () => {
   assert.deepEqual(shouldSummarize(checkpoint()), { ok: true })
-  assert.deepEqual(shouldSummarize(checkpoint({ messageCount: 2 })), { ok: false, reason: 'too-short' })
+  assert.deepEqual(shouldSummarize(checkpoint({ messageCount: 1 })), { ok: false, reason: 'too-short' })
   assert.deepEqual(shouldSummarize(checkpoint({ estTokens: 10 })), { ok: false, reason: 'too-few-tokens' })
 })
 
@@ -95,4 +96,19 @@ test('buildDigest extracts decisions and unchecked todos', () => {
   assert.deepEqual(digest.decisions, ['采用 rules 为默认引擎，因为 0 token'])
   assert.deepEqual(digest.nextSteps, ['补 P2 客户端卡片'])
   assert.match(digest.markdown, /## 决策/u)
+})
+
+test('renderDigest only renders the selected blocks, keywords and questions included', () => {
+  const digest = buildDigest(checkpoint(), { now: 7_000, sections: ['goal', 'keywords', 'questions'] })
+  const markdown = renderDigest(digest)
+  assert.match(markdown, /## 目标/)
+  assert.match(markdown, /## 关键词/)
+  assert.doesNotMatch(markdown, /## 结论/)
+  assert.doesNotMatch(markdown, /## 已完成/)
+})
+
+test('sanitizeSettings accepts only known section ids', () => {
+  const clean = sanitizeSettings({ sections: ['goal', 'bogus', 'risks', 'goal'] })
+  assert.deepEqual(clean.sections, ['goal', 'risks'])
+  assert.deepEqual(sanitizeSettings({ sections: ['bogus'] }).sections, DEFAULT_SECTIONS)
 })
