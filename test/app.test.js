@@ -101,7 +101,7 @@ test('settings route persists overrides across restarts', async () => {
   const { ctx, routes } = fakeContext({ list: async () => [], open: async () => ({ read: async () => ({ events: [] }), close: async () => {} }) })
   const runtime = install(ctx, { filter: { minMessages: 4, minTokens: 10 } })
   try {
-    const route = routes.get('/api/colophon/config:GET')
+    const route = routes.get('/api/colophon/config:GET,POST')
     const initial = await (await route.fetch(new Request('http://x/api/colophon/config'))).json()
     assert.equal(initial.value.config.engine, 'rules')
     const saved = await (await routes.get('/api/colophon/settings:POST').fetch(new Request('http://x/settings', {

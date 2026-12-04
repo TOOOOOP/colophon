@@ -380,6 +380,72 @@ window.__ModuleLoader__.load({
       statusOff: 'Paused',
     })
 
+    Object.assign(DICT.zh, {
+      chipReady: '生成总结',
+      chipEmpty: '生成总结',
+      panelTitle: 'colophon总结',
+      settingsLabel: 'colophon总结',
+      enabled: '启用 colophon总结',
+      enabledHint: '关闭后不再采集新会话；已有概要仍可查看与导出。',
+      currentLabel: '',
+      overCapHint: '超过单次费用上限或每日预算时，这次总结怎么处理。',
+      overCapQueue: '排队，等我确认后生成',
+      overCapSkip: '不生成（跳过本次）',
+      overCapForce: '直接生成（可能超预算）',
+      apiProviderLabel: '服务商',
+      customModel: '自定义模型…',
+      modelName: '模型名称（必填）',
+      modelPriceTitle: '该模型价格',
+      priceRequired: '请填写模型输入价与输出价（必填）。',
+      priceInHint: '模型读入内容的价格。例如每 100 万 token 收 1 元，就填 1。',
+      priceOutHint: '模型写出内容的价格。例如每 100 万 token 收 2 元，就填 2。',
+      priceFormula: '费用 ≈ 输入 token × 输入价 + 输出 token × 输出价（均按 100 万 token 折算）。',
+      summariesTitle: '概要列表',
+      summariesHint: '所有已生成的概要都保存在插件目录，删除对话后依然可查、可导出。',
+      summariesEmpty: '还没有生成过概要',
+      summaryView: '查看',
+      summaryDownload: '下载',
+      summaryDelete: '删除',
+      summaryExportAll: '导出全部',
+      summaryDeleted: '已删除',
+      confirmDelete: '确定删除这条概要吗？对话本身不受影响。',
+      summaryHint: '删除只移除概要文件，不会删除对话。',
+      filterTitle: '会话筛选',
+    })
+
+    Object.assign(DICT.en, {
+      chipReady: 'Generate summary',
+      chipEmpty: 'Generate summary',
+      panelTitle: 'colophon summary',
+      settingsLabel: 'colophon summary',
+      enabled: 'Enable colophon summary',
+      enabledHint: 'When off, no new summaries are collected; existing ones stay readable.',
+      currentLabel: '',
+      overCapHint: 'What to do when a summary would exceed the per-summary cap or the daily budget.',
+      overCapQueue: 'Queue until I confirm',
+      overCapSkip: 'Skip this summary',
+      overCapForce: 'Generate anyway (may exceed budget)',
+      apiProviderLabel: 'Provider',
+      customModel: 'Custom model…',
+      modelName: 'Model name (required)',
+      modelPriceTitle: 'Price for this model',
+      priceRequired: 'Fill in the model input and output prices (required).',
+      priceInHint: 'What the model charges to read input. Example: 1 CNY per 1M tokens → 1.',
+      priceOutHint: 'What the model charges to write output. Example: 2 CNY per 1M tokens → 2.',
+      priceFormula: 'Cost ≈ input tokens × input price + output tokens × output price (per 1M tokens).',
+      summariesTitle: 'Summary list',
+      summariesHint: 'Every summary lives in the plugin folder; deleting a conversation does not remove it.',
+      summariesEmpty: 'No summaries yet',
+      summaryView: 'View',
+      summaryDownload: 'Download',
+      summaryDelete: 'Delete',
+      summaryExportAll: 'Export all',
+      summaryDeleted: 'Deleted',
+      confirmDelete: 'Delete this summary? The conversation itself is untouched.',
+      summaryHint: 'Deleting removes only the summary file.',
+      filterTitle: 'Session filter',
+    })
+
     function tr(key, params) {
       const text = (DICT[zh ? 'zh' : 'en'][key] ?? key).replace(/\{(\w+)\}/gu, (_, name) => String(params?.[name] ?? ''))
       return text
@@ -504,13 +570,13 @@ window.__ModuleLoader__.load({
       pillDot: { width: 6, height: 6, borderRadius: 999, display: 'inline-block' },
       card: { borderRadius: 12, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.026)', overflow: 'hidden' },
       cardHead: { display: 'flex', alignItems: 'center', gap: 8, padding: '11px 14px', borderBottom: '1px solid rgba(255,255,255,0.07)' },
-      cardTitle: { display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600 },
+      cardTitle: { display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 16, fontWeight: 650, color: 'var(--dsw-alias-label-primary, #e9edf3)' },
       accentBar: { width: 3, height: 12, borderRadius: 2, background: '#6d97ff', display: 'inline-block' },
       cardMeta: { marginLeft: 'auto', fontSize: 11.5, color: '#76819a' },
       row: { display: 'flex', alignItems: 'center', gap: 16, padding: '12px 14px', minHeight: 46, borderBottom: '1px solid rgba(255,255,255,0.07)', boxSizing: 'border-box' },
       rowLast: { borderBottom: 'none' },
       labelBlock: { display: 'flex', flexDirection: 'column', gap: 3, flex: '1 1 180px', minWidth: 0 },
-      label: { fontSize: 13, color: '#e9edf3' },
+      label: { fontSize: 13, fontWeight: 500, color: 'var(--dsw-alias-label-primary, #e9edf3)' },
       hint: { fontSize: 11.5, lineHeight: 1.6, color: '#9aa4b5' },
       control: { display: 'flex', alignItems: 'center', gap: 8, flex: '0 0 auto', flexWrap: 'wrap', justifyContent: 'flex-end' },
       input: {
@@ -687,6 +753,16 @@ window.__ModuleLoader__.load({
       const [digest, setDigest] = useState(null)
       const [error, setError] = useState('')
       const [copied, setCopied] = useState(false)
+      const [hint, setHint] = useState(null)
+
+      useEffect(() => {
+        if (!sessionId) { setHint(null); return }
+        let live = true
+        callHost(`session-hint?sessionId=${encodeURIComponent(sessionId)}`)
+          .then(value => { if (live) setHint(value ?? null) })
+          .catch(() => { if (live) setHint(null) })
+        return () => { live = false }
+      }, [sessionId])
 
       const load = useCallback(async () => {
         if (!sessionId) return
@@ -711,6 +787,7 @@ window.__ModuleLoader__.load({
         try {
           const value = await callHost('summarize', { method: 'POST', body: { sessionId } })
           setDigest(value?.digest ?? null)
+          setHint(current => ({ ...(current ?? {}), hasContent: true, hasDigest: true }))
         } catch (cause) {
           setError(String(cause?.message ?? cause))
         } finally {
@@ -740,8 +817,9 @@ window.__ModuleLoader__.load({
         } catch { /* download blocked */ }
       }, [digest, sessionId])
 
-      // The hero (new session) has no history yet; keep it clean.
-      if (variant === 'hero' || !sessionId) return null
+      // New/empty conversations have nothing to summarize; hide the chip.
+      const hasContent = props.hasContent === true || hint?.hasContent === true || hint?.hasDigest === true
+      if (variant === 'hero' || !sessionId || !hasContent) return null
 
       const chipStyle = { ...styles.chip, ...(digest ? styles.chipOn : null), ...(hovered ? styles.chipHover : null) }
       const chip = h('button', {
@@ -1035,14 +1113,14 @@ window.__ModuleLoader__.load({
       enginePick: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 },
       enginePickLabel: { fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)' },
       batchNum: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 },
-      subGroup: { marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.055))', fontSize: 13, fontWeight: 650, color: 'var(--dsw-alias-label-secondary, #b7bec9)' },
+      subGroup: { marginTop: 14, paddingTop: 10, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.055))', fontSize: 14, fontWeight: 600, color: 'var(--dsw-alias-label-secondary, #b7bec9)' },
       ddWrap: { position: 'relative' },
-      dd: { height: 32, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 10px', border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2, rgba(255,255,255,0.05))', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 13, cursor: 'pointer', minWidth: 168, justifyContent: 'flex-start' },
+      dd: { height: 34, display: 'inline-flex', alignItems: 'center', gap: 8, padding: '0 10px', border: '1px solid var(--dsw-alias-border-l3, rgba(255,255,255,0.28))', borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2, rgba(255,255,255,0.05))', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 13, cursor: 'pointer', width: 236, justifyContent: 'space-between' },
       ddDisabled: { opacity: 0.55, cursor: 'not-allowed' },
       ddCurrent: { fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)' },
       ddValue: { fontSize: 13, fontWeight: 500 },
       ddChevron: { marginLeft: 'auto', fontSize: 11, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
-      ddList: { position: 'absolute', top: 36, right: 0, minWidth: 210, padding: 4, borderRadius: 10, border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', background: 'var(--dsw-alias-bg-layer-2, #1f2329)', boxShadow: '0 12px 32px rgba(0,0,0,0.35)', zIndex: 30 },
+      ddList: { position: 'absolute', top: 38, right: 0, width: 236, padding: 4, borderRadius: 10, border: '1px solid var(--dsw-alias-border-l3, rgba(255,255,255,0.28))', background: 'var(--dsw-alias-bg-layer-2, #1f2329)', boxShadow: '0 12px 32px rgba(0,0,0,0.35)', zIndex: 30 },
       ddItem: { display: 'flex', alignItems: 'center', gap: 6, width: '100%', height: 32, padding: '0 8px', border: 0, borderRadius: 6, background: 'transparent', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 13, cursor: 'pointer', textAlign: 'left' },
       ddItemOn: { background: 'color-mix(in srgb, var(--dsw-alias-state-business-primary, #6d97ff) 16%, transparent)', color: 'var(--dsw-alias-state-business-primary, #6d97ff)' },
       ddItemCheck: { width: 12, textAlign: 'center', fontSize: 12 },
@@ -1124,7 +1202,6 @@ window.__ModuleLoader__.load({
           disabled,
           onClick: () => setOpen(current => !current),
         },
-          h('span', { style: ui.ddCurrent }, tr('currentLabel')),
           h('span', { style: ui.ddValue }, selected?.label ?? ''),
           h('span', { style: ui.ddChevron, 'aria-hidden': true }, '▾')),
         open ? h('div', { style: ui.ddList, role: 'listbox' },
@@ -1185,6 +1262,9 @@ window.__ModuleLoader__.load({
       const [message, setMessage] = useState('')
       const [failed, setFailed] = useState('')
       const [saving, setSaving] = useState(false)
+      const [models, setModels] = useState(null)
+      const [summaries, setSummaries] = useState([])
+      const [summaryBusy, setSummaryBusy] = useState('')
 
       const withCustomQuery = useCallback(async () => {
         const params = new URLSearchParams()
@@ -1216,10 +1296,14 @@ window.__ModuleLoader__.load({
         let alive = true
         void (async () => {
           try {
-            const [config, stats] = await Promise.all([callHost('config'), callHost('status')])
+            const [config, stats, catalog, list] = await Promise.all([
+              callHost('config'), callHost('status'), callHost('models').catch(() => null), callHost('summaries?limit=200').catch(() => ({ digests: [] })),
+            ])
             if (!alive) return
             setForm(config.config)
             setStatus(stats)
+            setModels(catalog)
+            setSummaries(list?.digests ?? [])
           } catch (cause) {
             if (alive) setFailed(String(cause?.message ?? cause))
           }
@@ -1262,6 +1346,19 @@ window.__ModuleLoader__.load({
       }
       const save = async () => {
         if (!form) return
+        if (form.engine === 'api') {
+          const priceIn = Number(form.api?.priceInCNYPerM)
+          const priceOut = Number(form.api?.priceOutCNYPerM)
+          const modelName = String(form.api?.model ?? '').trim()
+          if (!Number.isFinite(priceIn) || priceIn <= 0 || !Number.isFinite(priceOut) || priceOut <= 0) {
+            setFailed(tr('priceRequired'))
+            return
+          }
+          if (modelName === '') {
+            setFailed(tr('modelName') )
+            return
+          }
+        }
         setSaving(true)
         setFailed('')
         try {
@@ -1277,6 +1374,7 @@ window.__ModuleLoader__.load({
           setForm(result.config)
           setMessage(tr('saved'))
           void callHost('status').then(setStatus).catch(() => {})
+          void callHost('summaries?limit=200').then(value => setSummaries(value?.digests ?? [])).catch(() => {})
         } catch (cause) {
           setFailed(String(cause?.message ?? cause))
         } finally {
@@ -1288,6 +1386,61 @@ window.__ModuleLoader__.load({
       if (!form) return h('div', { style: ui.page }, h('div', { style: ui.loading }, tr('loading')))
 
       const apiEnabled = form.engine === 'api'
+      const providerList = (models?.providers?.length ? models.providers : [{
+        id: 'deepseek-official', title: tr('providerDeepseek'),
+        models: [{ id: 'deepseek-chat', label: 'deepseek-chat' }, { id: 'deepseek-reasoner', label: 'deepseek-reasoner' }],
+      }])
+      const currentProvider = providerList.find(provider => provider.id === form.api.provider) ?? providerList[0]
+      const providerOptions = providerList.map(provider => ({ value: provider.id, label: provider.title || provider.id }))
+      const providerModels = currentProvider?.models ?? []
+      const isCustomModel = !providerModels.some(model => model.id === form.api.model)
+      const modelOptions = [
+        ...providerModels.map(model => ({ value: model.id, label: model.label || model.id })),
+        { value: '__custom', label: tr('customModel') },
+      ]
+      const downloadText = (text, name) => {
+        if (!text) return
+        try {
+          const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' })
+          const url = URL.createObjectURL(blob)
+          const anchor = document.createElement('a')
+          anchor.href = url
+          anchor.download = name
+          anchor.click()
+          setTimeout(() => URL.revokeObjectURL(url), 1000)
+        } catch { /* download blocked */ }
+      }
+      const exportAll = async () => {
+        setSummaryBusy('all')
+        try {
+          const value = await callHost('summary/export')
+          downloadText(value?.markdown ?? '', `colophon-${Date.now()}.md`)
+        } catch (cause) { setFailed(String(cause?.message ?? cause)) } finally { setSummaryBusy('') }
+      }
+      const exportOne = async (sessionId) => {
+        setSummaryBusy(sessionId)
+        try {
+          const value = await callHost(`summary/export?sessionId=${encodeURIComponent(sessionId)}`)
+          downloadText(value?.markdown ?? '', `colophon-${String(sessionId).slice(0, 8)}.md`)
+        } catch (cause) { setFailed(String(cause?.message ?? cause)) } finally { setSummaryBusy('') }
+      }
+      const copyOne = async (sessionId) => {
+        setSummaryBusy(sessionId)
+        try {
+          const value = await callHost(`summary/export?sessionId=${encodeURIComponent(sessionId)}`)
+          await navigator.clipboard.writeText(value?.markdown ?? '')
+          setMessage(tr('copied'))
+        } catch (cause) { setFailed(String(cause?.message ?? cause)) } finally { setSummaryBusy('') }
+      }
+      const removeOne = async (sessionId) => {
+        if (!window.confirm(tr('confirmDelete'))) return
+        setSummaryBusy(sessionId)
+        try {
+          await callHost('summary/delete', { method: 'POST', body: { sessionId } })
+          setSummaries(current => current.filter(row => row.sessionId !== sessionId))
+          setMessage(tr('summaryDeleted'))
+        } catch (cause) { setFailed(String(cause?.message ?? cause)) } finally { setSummaryBusy('') }
+      }
       const triggerEngineOptions = [
         { value: 'inherit', label: tr('engineInherit') },
         ...(apiEnabled ? [{ value: 'api', label: tr('engineApi') }, { value: 'smart', label: tr('engineSmart') }] : []),
@@ -1381,27 +1534,46 @@ window.__ModuleLoader__.load({
           h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
             h('div', { style: ui.label }, tr('apiProviderLabel')), h('div', { style: ui.hint }, tr('apiProviderHint'))),
             h(Dropdown, {
-              value: form.api.provider || 'deepseek-official',
-              options: [{ value: 'deepseek-official', label: tr('providerDeepseek') }],
-              onChange: value => update('api', 'provider', value),
+              value: currentProvider?.id ?? 'deepseek-official',
+              options: providerOptions,
+              onChange: value => {
+                const next = providerList.find(provider => provider.id === value)
+                setForm(current => current ? {
+                  ...current,
+                  api: { ...current.api, provider: value, model: next?.models?.[0]?.id ?? '' },
+                } : current)
+                setMessage('')
+              },
               disabled: !apiEnabled,
             })),
           h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
             h('div', { style: ui.label }, tr('apiModelLabel')), h('div', { style: ui.hint }, tr('apiModelHint'))),
             h(Dropdown, {
-              value: form.api.model || 'deepseek-chat',
-              options: [...new Set([form.api.model || 'deepseek-chat', 'deepseek-chat', 'deepseek-reasoner'])]
-                .map(model => ({ value: model, label: model })),
-              onChange: value => update('api', 'model', value),
+              value: isCustomModel ? '__custom' : form.api.model,
+              options: modelOptions,
+              onChange: value => update('api', 'model', value === '__custom' ? '' : value),
               disabled: !apiEnabled,
             })),
+          isCustomModel ? h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('modelName')),
+            h('div', { style: ui.hint }, tr('apiModelHint'))),
+            h('input', {
+              style: { ...ui.input, width: 236 },
+              value: form.api.model ?? '',
+              disabled: !apiEnabled,
+              spellCheck: false,
+              placeholder: 'deepseek-chat',
+              onChange: event => update('api', 'model', event.target.value),
+            })) : null,
           h('div', { style: ui.subGroup }, tr('apiCostSub')),
+          h('div', { style: ui.cardHint }, tr('modelPriceTitle')),
           h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
-            h('div', { style: ui.label }, tr('inputPrice')), h('div', { style: ui.hint }, tr('inputPriceHint'))),
-            h(NumberInput, { value: form.api.priceInCNYPerM, step: 0.1, unit: tr('priceUnit'), disabled: !apiEnabled, onChange: value => update('api', 'priceInCNYPerM', Number(value)) })),
+            h('div', { style: ui.label }, tr('inputPrice')), h('div', { style: ui.hint }, tr('priceInHint'))),
+            h(NumberInput, { value: form.api.priceInCNYPerM, step: 0.1, min: 0, unit: tr('priceUnit'), disabled: !apiEnabled, onChange: value => update('api', 'priceInCNYPerM', Number(value)) })),
           h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
-            h('div', { style: ui.label }, tr('outputPrice')), h('div', { style: ui.hint }, tr('outputPriceHint'))),
-            h(NumberInput, { value: form.api.priceOutCNYPerM, step: 0.1, unit: tr('priceUnit'), disabled: !apiEnabled, onChange: value => update('api', 'priceOutCNYPerM', Number(value)) })),
+            h('div', { style: ui.label }, tr('outputPrice')), h('div', { style: ui.hint }, tr('priceOutHint'))),
+            h(NumberInput, { value: form.api.priceOutCNYPerM, step: 0.1, min: 0, unit: tr('priceUnit'), disabled: !apiEnabled, onChange: value => update('api', 'priceOutCNYPerM', Number(value)) })),
+          h('div', { style: ui.cardHint }, tr('priceFormula')),
           h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
             h('div', { style: ui.label }, tr('perSummaryCap')), h('div', { style: ui.hint }, tr('perSummaryCapHint'))),
             h(NumberInput, { value: form.api.maxCostPerSummaryCNY, step: 0.01, unit: tr('yuan'), disabled: !apiEnabled, onChange: value => update('api', 'maxCostPerSummaryCNY', Number(value)) })),
@@ -1412,7 +1584,11 @@ window.__ModuleLoader__.load({
             h('div', { style: ui.label }, tr('overCap')), h('div', { style: ui.hint }, tr('overCapHint'))),
             h(Dropdown, {
               value: form.api.overCap,
-              options: [{ value: 'queue', label: tr('overCapQueue') }, { value: 'skip', label: tr('overCapSkip') }],
+              options: [
+                { value: 'queue', label: tr('overCapQueue') },
+                { value: 'skip', label: tr('overCapSkip') },
+                { value: 'force', label: tr('overCapForce') },
+              ],
               onChange: value => update('api', 'overCap', value),
               disabled: !apiEnabled,
             }))),
@@ -1442,6 +1618,27 @@ window.__ModuleLoader__.load({
                 try { await callHost('queue/run'); setStatus(await callHost('status')) } catch (cause) { setFailed(String(cause?.message ?? cause)) }
               },
             }, tr('processQueue')))),
+
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('summariesTitle'),
+            h('span', { style: ui.cardMeta }, `${summaries.length}`)),
+          h('div', { style: ui.cardHint }, tr('summariesHint')),
+          summaries.length === 0
+            ? h('div', { style: ui.queueEmpty }, tr('summariesEmpty'))
+            : h('div', null, summaries.map(row => h('div', { key: row.sessionId, style: ui.queueRow },
+              h('div', { style: { display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0, flex: 1 } },
+                h('span', { style: { fontSize: 13, color: 'var(--dsw-alias-label-primary, #e9edf3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } },
+                  row.title || row.sessionId),
+                h('span', { style: ui.hint },
+                  `${new Date(row.updatedAt || Date.now()).toLocaleString()} · ${row.engine === 'api' ? 'API' : tr('engineLocal')} · ${Number(row.messageCount || 0)} ${tr('unitMessages')}`)),
+              h('div', { style: { display: 'flex', gap: 6 } },
+                h('button', { style: ui.buttonSecondary, onClick: () => void copyOne(row.sessionId) }, tr('summaryCopy')),
+                h('button', { style: ui.buttonSecondary, onClick: () => void exportOne(row.sessionId) }, tr('summaryDownload')),
+                h('button', { style: ui.buttonSecondary, onClick: () => void removeOne(row.sessionId) },
+                  summaryBusy === row.sessionId ? '…' : tr('summaryDelete'))))))),
+          h('div', { style: ui.inlineActions },
+            h('button', { style: ui.buttonSecondary, onClick: () => void exportAll() },
+              summaryBusy === 'all' ? '…' : tr('summaryExportAll'))),
 
         h('section', { style: ui.card },
           h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('usageTitle')),

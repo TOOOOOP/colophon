@@ -48,7 +48,7 @@ test('client bundle registers the composer dock and the settings section', async
   assert.equal(dock.component({ variant: 'hero', sessionId: 's1' }), null)
 
   // A normal composer render returns a fragment tree without network calls.
-  const tree = dock.component({ variant: 'composer', sessionId: 's1' })
+  const tree = dock.component({ variant: 'composer', sessionId: 's1', hasContent: true })
   assert.equal(tree.type, ReactStub.Fragment)
   assert.ok(Array.isArray(tree.children))
 
