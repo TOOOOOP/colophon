@@ -228,6 +228,158 @@ window.__ModuleLoader__.load({
     }
 
     /** Translate a key, interpolating `{name}` placeholders. */
+
+    Object.assign(DICT.zh, {
+      chipReady: '生成总结',
+      chipEmpty: '生成总结',
+      panelTitle: 'colophon总结',
+      settingsLabel: 'colophon总结',
+      currentLabel: '当前：',
+      subtitle: '把每次对话的最终结论留在本地；重开会话时先看结论，不必重读整段历史。',
+      apiDisabledHint: 'API 未启用',
+      engineLabel: '摘要引擎',
+      engineLocal: '本地规则（0 token）',
+      engineApi: 'API 摘要',
+      engineInherit: '跟随全局',
+      engineSmart: '智能结合',
+      engineRulesHint: '完全本地生成，不调用模型，不消耗 token。',
+      engineApiHint: '调用模型生成更完整的总结；每次调用受下方预算限制。',
+      engineApiBlocked: '摘要引擎为“本地规则”，API 未启用；如需 API，请先在上方切换引擎。',
+      triggerEngineLabel: '生成方式',
+      onIdleHint: '智能体停止后几秒内写出总结。',
+      onSwitchHint: '在另一个会话里开始输入时，先总结上一个会话。',
+      closeBatchHint: '退出前为最近的会话集中生成总结。',
+      batchLimit: '批量上限',
+      batchWarn: '注意：退出前集中调用模型会一次性消耗较多 token，超出预算的会进入待确认队列。',
+      apiTitle: 'API 摘要设置',
+      apiHint: 'API 摘要为可选项；每次调用前会检查单次费用上限与每日 token 预算。',
+      apiNeedEngine: '当前引擎为本地规则，以下 API 设置不会生效。',
+      apiModelSub: '服务商与模型',
+      apiCostSub: '计费与预算',
+      apiProviderLabel: '服务商',
+      apiProviderHint: '提供模型服务的平台',
+      apiModelLabel: '模型名称',
+      apiModelHint: '例如 deepseek-chat',
+      providerDeepseek: 'DeepSeek 官方',
+      inputPrice: '输入价格',
+      inputPriceHint: '模型读取内容的价格，按每百万 token 计费，用于估算费用。',
+      outputPrice: '输出价格',
+      outputPriceHint: '模型生成内容的价格，按每百万 token 计费，用于估算费用。',
+      priceUnit: '元 / 百万 token',
+      yuan: '元',
+      tokens: 'token',
+      perSummaryCap: '单次摘要费用上限',
+      perSummaryCapHint: '一次总结最多花多少钱，超过就按下面策略处理。',
+      dailyBudget: '每日 token 预算',
+      dailyBudgetHint: '每天所有 API 摘要合计不超过这个 token 数。',
+      overCap: '超出预算时',
+      overCapHint: '达到单次或每日上限后的处理方式。',
+      overCapQueue: '排队，等我确认',
+      overCapSkip: '直接跳过，改用本地',
+      filterTitle: '会话筛选',
+      minMessages: '最少消息条数',
+      minMessagesHint: '短于这个消息数的会话不生成总结。',
+      minTokens: '最少 token 数',
+      minTokensHint: '估算 token 少于该值的会话不生成总结。',
+      unitMessages: '条',
+      unitTokens: 'token',
+      queueHint: '下面这些会话因为预算上限没有调用模型，等你确认后才会继续。',
+      queueEmpty: '没有等待确认的会话',
+      processQueue: '处理队列',
+      usageTitle: '用量',
+      usageApiHint: '只统计 API 摘要的实际调用',
+      usageRulesHint: '本地规则不消耗 token',
+      rangeHour: '本小时',
+      rangeWeek: '本周',
+      rangeToday: '今天',
+      rangeMonth: '本月',
+      rangeCustom: '自定义',
+      usageEmpty: '这段时间还没有 API 摘要调用（本地规则不消耗 token）',
+      chartAria: 'token 消耗趋势图',
+      chartPeak: '峰值',
+      chartLast: '最近',
+      save: '保存修改',
+      saveHint: '保存后立即生效，无需重启。',
+      statusOn: '已启用',
+      statusOff: '已暂停',
+      engineRulesHint: '完全本地生成，不调用模型，不消耗 token。',
+    })
+
+    Object.assign(DICT.en, {
+      chipReady: 'Generate summary',
+      chipEmpty: 'Generate summary',
+      panelTitle: 'colophon summary',
+      settingsLabel: 'colophon summary',
+      currentLabel: 'Current: ',
+      subtitle: 'Keep each conversation’s final conclusion on disk; see it first when you reopen the session.',
+      apiDisabledHint: 'API off',
+      engineLabel: 'Summary engine',
+      engineLocal: 'Local rules (0 token)',
+      engineApi: 'API summary',
+      engineInherit: 'Follow global',
+      engineSmart: 'Smart mix',
+      engineRulesHint: 'Fully local; no model call, no tokens.',
+      engineApiHint: 'Calls the model for richer summaries; every call is budget-gated below.',
+      engineApiBlocked: 'The engine is “local rules”, so API is off. Switch the engine above to enable it.',
+      triggerEngineLabel: 'Generate with',
+      onIdleHint: 'Write the summary a few seconds after the agent stops.',
+      onSwitchHint: 'When you start typing in another session, summarize the previous one.',
+      closeBatchHint: 'On quit, summarize the most recent sessions.',
+      batchLimit: 'Batch limit',
+      batchWarn: 'Note: batching calls the model right before quit and can spend a lot at once; over-budget ones wait in the queue.',
+      apiTitle: 'API summary settings',
+      apiHint: 'Optional. Every call checks the per-summary cost cap and the daily token budget.',
+      apiNeedEngine: 'The engine is local rules, so these API settings have no effect.',
+      apiModelSub: 'Provider and model',
+      apiCostSub: 'Cost and budget',
+      apiProviderLabel: 'Provider',
+      apiProviderHint: 'Where the model is served from',
+      apiModelLabel: 'Model name',
+      apiModelHint: 'e.g. deepseek-chat',
+      providerDeepseek: 'DeepSeek official',
+      inputPrice: 'Input price',
+      inputPriceHint: 'What the model charges to read a prompt, per million tokens; used to estimate cost.',
+      outputPrice: 'Output price',
+      outputPriceHint: 'What the model charges to write a reply, per million tokens; used to estimate cost.',
+      priceUnit: 'CNY / M tokens',
+      yuan: 'CNY',
+      tokens: 'tokens',
+      perSummaryCap: 'Cost cap per summary',
+      perSummaryCapHint: 'The most one summary may cost; beyond it the policy below applies.',
+      dailyBudget: 'Daily token budget',
+      dailyBudgetHint: 'All API summaries together stay under this many tokens per day.',
+      overCap: 'When over budget',
+      overCapHint: 'What to do after hitting the per-summary or daily cap.',
+      overCapQueue: 'Queue for my confirmation',
+      overCapSkip: 'Skip and use local',
+      filterTitle: 'Session filter',
+      minMessages: 'Minimum messages',
+      minMessagesHint: 'Sessions shorter than this never get a summary.',
+      minTokens: 'Minimum tokens',
+      minTokensHint: 'Sessions estimated below this are skipped.',
+      unitMessages: 'msgs',
+      unitTokens: 'tokens',
+      queueHint: 'These sessions skipped the model because of the budget cap; they wait for your confirmation.',
+      queueEmpty: 'Nothing waiting for confirmation',
+      processQueue: 'Process queue',
+      usageTitle: 'Usage',
+      usageApiHint: 'counts real API summary calls only',
+      usageRulesHint: 'local rules spend nothing',
+      rangeHour: 'Hour',
+      rangeWeek: 'This week',
+      rangeToday: 'Today',
+      rangeMonth: 'This month',
+      rangeCustom: 'Custom',
+      usageEmpty: 'No API summaries in this window (local rules spend no tokens)',
+      chartAria: 'token usage trend',
+      chartPeak: 'Peak',
+      chartLast: 'Latest',
+      save: 'Save changes',
+      saveHint: 'Saves and applies immediately; no restart needed.',
+      statusOn: 'Enabled',
+      statusOff: 'Paused',
+    })
+
     function tr(key, params) {
       const text = (DICT[zh ? 'zh' : 'en'][key] ?? key).replace(/\{(\w+)\}/gu, (_, name) => String(params?.[name] ?? ''))
       return text
@@ -856,6 +1008,98 @@ window.__ModuleLoader__.load({
         count ? onText : on ? onText : offText)
     }
     /** Digest blocks the user can include, in presentation order. */
+
+    Object.assign(ui, {
+      page: { display: 'flex', flexDirection: 'column', maxWidth: 760, padding: '2px 0 40px', gap: 12, color: 'var(--dsw-alias-label-primary, #e9edf3)' },
+      header: { display: 'flex', flexDirection: 'column', gap: 5, padding: '2px 0 4px' },
+      title: { display: 'flex', alignItems: 'center', gap: 10, fontSize: 20, fontWeight: 700, letterSpacing: '-0.01em' },
+      subtitle: { fontSize: 13, lineHeight: 1.6, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
+      meta: { fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)' },
+      card: { background: 'var(--dsw-alias-bg-layer-1, rgba(255,255,255,0.028))', border: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.08))', borderRadius: 12, padding: '14px 16px 8px' },
+      cardMuted: { opacity: 0.75 },
+      cardTitle: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 16, fontWeight: 700, color: 'var(--dsw-alias-state-business-primary, #6d97ff)', padding: '2px 0 2px' },
+      cardTitleBar: { width: 3, height: 16, borderRadius: 2, background: 'currentColor' },
+      cardHint: { fontSize: 12, color: 'var(--dsw-alias-label-tertiary, #8b93a1)', padding: '2px 0 2px', lineHeight: 1.5 },
+      cardRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18, padding: '12px 0', borderTop: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.055))' },
+      rowMain: { display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: '1 1 auto' },
+      rowSide: { display: 'flex', alignItems: 'center', gap: 10, flex: '0 0 auto' },
+      label: { fontSize: 14, fontWeight: 500, color: 'var(--dsw-alias-label-primary, #e9edf3)' },
+      labelSm: { fontSize: 12, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
+      hint: { fontSize: 12, lineHeight: 1.5, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
+      input: { height: 32, padding: '0 10px', border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2, rgba(255,255,255,0.05))', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 13, outline: 'none', width: 120, boxSizing: 'border-box' },
+      inputDisabled: { opacity: 0.55 },
+      chipGrid: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, padding: '12px 0 10px' },
+      secChip: { height: 32, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 10px', border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 8, background: 'transparent', color: 'var(--dsw-alias-label-secondary, #b7bec9)', fontSize: 13, cursor: 'pointer' },
+      secChipOn: { border: '1px solid var(--dsw-alias-state-business-primary, #6d97ff)', color: 'var(--dsw-alias-state-business-primary, #6d97ff)', background: 'color-mix(in srgb, var(--dsw-alias-state-business-primary, #6d97ff) 12%, transparent)' },
+      secChipMark: { width: 12, textAlign: 'center', fontSize: 12 },
+      enginePick: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 },
+      enginePickLabel: { fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)' },
+      batchNum: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 },
+      subGroup: { marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.055))', fontSize: 13, fontWeight: 650, color: 'var(--dsw-alias-label-secondary, #b7bec9)' },
+      ddWrap: { position: 'relative' },
+      dd: { height: 32, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 10px', border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2, rgba(255,255,255,0.05))', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 13, cursor: 'pointer', minWidth: 168, justifyContent: 'flex-start' },
+      ddDisabled: { opacity: 0.55, cursor: 'not-allowed' },
+      ddCurrent: { fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)' },
+      ddValue: { fontSize: 13, fontWeight: 500 },
+      ddChevron: { marginLeft: 'auto', fontSize: 11, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
+      ddList: { position: 'absolute', top: 36, right: 0, minWidth: 210, padding: 4, borderRadius: 10, border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', background: 'var(--dsw-alias-bg-layer-2, #1f2329)', boxShadow: '0 12px 32px rgba(0,0,0,0.35)', zIndex: 30 },
+      ddItem: { display: 'flex', alignItems: 'center', gap: 6, width: '100%', height: 32, padding: '0 8px', border: 0, borderRadius: 6, background: 'transparent', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 13, cursor: 'pointer', textAlign: 'left' },
+      ddItemOn: { background: 'color-mix(in srgb, var(--dsw-alias-state-business-primary, #6d97ff) 16%, transparent)', color: 'var(--dsw-alias-state-business-primary, #6d97ff)' },
+      ddItemCheck: { width: 12, textAlign: 'center', fontSize: 12 },
+      usageHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '8px 0 4px', flexWrap: 'wrap' },
+      tabs: { display: 'inline-flex', gap: 2, padding: 2, borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2, rgba(255,255,255,0.05))' },
+      tab: { height: 28, padding: '0 10px', border: 0, borderRadius: 6, background: 'transparent', color: 'var(--dsw-alias-label-tertiary, #8b93a1)', fontSize: 12, cursor: 'pointer' },
+      tabOn: { background: 'color-mix(in srgb, var(--dsw-alias-state-business-primary, #6d97ff) 16%, transparent)', color: 'var(--dsw-alias-state-business-primary, #6d97ff)', fontWeight: 600 },
+      customRow: { display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0 8px', flexWrap: 'wrap' },
+      chart: { display: 'block', width: '100%', height: 160, marginTop: 6 },
+      chartArea: { fill: 'color-mix(in srgb, var(--dsw-alias-state-business-primary, #6d97ff) 16%, transparent)', stroke: 'none' },
+      chartLine: { fill: 'none', stroke: 'var(--dsw-alias-state-business-primary, #6d97ff)', strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' },
+      chartDot: { fill: 'var(--dsw-alias-state-business-primary, #6d97ff)' },
+      chartAxis: { fontSize: 10, fill: 'var(--dsw-alias-label-quaternary, #6d7686)' },
+      chartFoot: { display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)', padding: '2px 2px 6px' },
+      chartEmpty: { padding: '20px 0', marginTop: 8, border: '1px dashed var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 10, fontSize: 13, color: 'var(--dsw-alias-label-quaternary, #6d7686)', textAlign: 'center' },
+      statGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8, padding: '10px 0 6px' },
+      statCard: { background: 'var(--dsw-alias-bg-layer-1, rgba(255,255,255,0.028))', border: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.08))', borderRadius: 10, padding: '10px 12px' },
+      statLabel: { fontSize: 12, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
+      statValue: { fontSize: 18, fontWeight: 650, margin: '4px 0 2px' },
+      statFoot: { fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)' },
+      queueEmpty: { margin: '8px 0', padding: '12px 0', border: '1px dashed var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 10, fontSize: 12, color: 'var(--dsw-alias-label-quaternary, #6d7686)', textAlign: 'center' },
+      queueRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '9px 0', borderTop: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.055))', fontSize: 12 },
+      queueTitle: { fontFamily: 'ui-monospace, monospace', fontSize: 11, color: 'var(--dsw-alias-label-secondary, #b7bec9)' },
+      queueReason: { color: 'var(--dsw-alias-state-warn-label, #eed7a6)' },
+      inlineActions: { display: 'flex', justifyContent: 'flex-end', padding: '10px 0 8px' },
+      buttonPrimary: { height: 32, padding: '0 16px', border: 0, borderRadius: 8, background: 'var(--dsw-alias-button-primary-fill, #4f7cff)', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer' },
+      buttonSecondary: { height: 30, padding: '0 12px', border: '1px solid var(--dsw-alias-border-l2, rgba(255,255,255,0.14))', borderRadius: 8, background: 'transparent', color: 'var(--dsw-alias-label-primary, #e9edf3)', fontSize: 12, cursor: 'pointer' },
+      buttonDisabled: { opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' },
+      footer: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 4, paddingTop: 12, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(255,255,255,0.08))' },
+      footerOk: { fontSize: 12, color: 'var(--dsw-alias-state-success-primary, #7fd7a2)' },
+      footerBad: { fontSize: 12, color: 'var(--dsw-alias-state-error-primary, #ffb3b3)' },
+      loading: { padding: '24px 0', fontSize: 13, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' },
+    })
+
+    /** Small status pill. */
+    function Pill({ on, onText, offText, count }) {
+      return h('span', {
+        style: {
+          display: 'inline-flex', alignItems: 'center', gap: 5, padding: '1px 8px', borderRadius: 999,
+          fontSize: 12, fontWeight: 500,
+          color: on ? 'var(--dsw-alias-state-success-primary, #7fd7a2)' : 'var(--dsw-alias-label-tertiary, #8b93a1)',
+          background: on ? 'rgba(127,215,162,0.12)' : 'rgba(255,255,255,0.06)',
+        },
+      }, typeof count === 'number' ? count : (on ? (onText ?? tr('statusOn')) : (offText ?? tr('statusOff'))))
+    }
+
+    /** One compact numeric input with an optional unit suffix. */
+    function NumberInput({ value, onChange, step = 1, min, max, unit, disabled }) {
+      return h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 6 } },
+        h('input', {
+          type: 'number', value, step, min, max, disabled,
+          style: { ...ui.input, width: 120, ...(disabled ? ui.inputDisabled : null) },
+          onChange: event => onChange(event.target.value),
+        }),
+        unit ? h('span', { style: ui.labelSm }, unit) : null)
+    }
+
     const SECTION_META = [
       ['goal', 'secGoal', 'secGoalHint'],
       ['conclusion', 'secConclusion', 'secConclusionHint'],
@@ -868,24 +1112,114 @@ window.__ModuleLoader__.load({
       ['questions', 'secQuestions', 'secQuestionsHint'],
     ]
 
-    /** Settings page: native DSH layout (rows + hairlines) and token colors. */
+    /** One selectable control with an explicit "当前" marker and a chevron. */
+    function Dropdown({ value, options, onChange, disabled }) {
+      const [open, setOpen] = useState(false)
+      const selected = options.find(option => option.value === value) ?? options[0]
+      const style = { ...ui.dd, ...(disabled ? ui.ddDisabled : null) }
+      return h('div', { style: ui.ddWrap },
+        h('button', {
+          type: 'button', style,
+          'aria-haspopup': 'listbox', 'aria-expanded': open,
+          disabled,
+          onClick: () => setOpen(current => !current),
+        },
+          h('span', { style: ui.ddCurrent }, tr('currentLabel')),
+          h('span', { style: ui.ddValue }, selected?.label ?? ''),
+          h('span', { style: ui.ddChevron, 'aria-hidden': true }, '▾')),
+        open ? h('div', { style: ui.ddList, role: 'listbox' },
+          options.map(option => h('button', {
+            key: option.value,
+            type: 'button',
+            role: 'option',
+            'aria-selected': option.value === value,
+            style: { ...ui.ddItem, ...(option.value === value ? ui.ddItemOn : null) },
+            onClick: () => { setOpen(false); onChange(option.value) },
+          },
+            h('span', { style: ui.ddItemCheck }, option.value === value ? '✓' : ''),
+            h('span', null, option.label)))) : null)
+    }
+
+    /** Daily token line chart (SVG), zero-token weeks show a hint instead. */
+    function UsageChart({ points, empty }) {
+      const total = Array.isArray(points) ? points.reduce((sum, point) => sum + (Number(point.tokens) || 0), 0) : 0
+      if (!Array.isArray(points) || points.length === 0 || total === 0) return h('div', { style: ui.chartEmpty }, empty)
+      const max = Math.max(1, ...points.map(point => point.tokens))
+      const width = 640
+      const height = 150
+      const padX = 8
+      const padY = 12
+      const stepX = points.length > 1 ? (width - padX * 2) / (points.length - 1) : 0
+      const x = index => padX + stepX * index
+      const y = tokens => height - padY - (tokens / max) * (height - padY * 2)
+      const line = points.map((point, index) => `${index === 0 ? 'M' : 'L'}${x(index).toFixed(1)},${y(point.tokens).toFixed(1)}`).join(' ')
+      const area = `${line} L${x(points.length - 1).toFixed(1)},${height - padY} L${x(0).toFixed(1)},${height - padY} Z`
+      const formatDay = t => {
+        const date = new Date(t)
+        return `${date.getMonth() + 1}/${date.getDate()}`
+      }
+      const last = points[points.length - 1]
+      return h('div', null,
+        h('svg', { viewBox: `0 0 ${width} ${height}`, style: ui.chart, role: 'img', 'aria-label': tr('chartAria') },
+          h('path', { d: area, style: ui.chartArea }),
+          h('path', { d: line, style: ui.chartLine }),
+          points.map((point, index) => h('circle', {
+            key: index, cx: x(index), cy: y(point.tokens), r: 2.5, style: ui.chartDot,
+            title: `${formatDay(point.t)} · ${point.tokens.toLocaleString()} token · ¥${Number(point.costCNY || 0).toFixed(4)}`,
+          })),
+          h('text', { x: padX, y: height - 1, style: ui.chartAxis }, formatDay(points[0].t)),
+          h('text', { x: width - padX, y: height - 1, style: ui.chartAxis, textAnchor: 'end' }, formatDay(last.t))),
+        h('div', { style: ui.chartFoot },
+          h('span', null, `${tr('chartPeak')} ${max.toLocaleString()} token`),
+          h('span', null, `${tr('chartLast')} ${last.tokens.toLocaleString()} token`)))
+    }
+
+    /** Settings page: bordered cards, accent group titles, per-field controls. */
     function ColophonSettings() {
       const [form, setForm] = useState(null)
       const [status, setStatus] = useState(null)
-      const [custom, setCustom] = useState(null)
+      const [statistics, setStatistics] = useState(null)
+      const [series, setSeries] = useState(null)
+      const [rangeKind, setRangeKind] = useState('week')
       const [range, setRange] = useState({ from: '', to: '' })
       const [message, setMessage] = useState('')
       const [failed, setFailed] = useState('')
       const [saving, setSaving] = useState(false)
 
+      const withCustomQuery = useCallback(async () => {
+        const params = new URLSearchParams()
+        if (rangeKind === 'custom') {
+          const from = Date.parse(range.from)
+          const to = range.to ? Date.parse(range.to) : Date.now()
+          if (!Number.isFinite(from)) return null
+          params.set('from', String(from))
+          params.set('to', String(Math.min(to, Date.now())))
+        }
+        return callHost(`usage/series${params.toString() ? `?${params}` : ''}`)
+      }, [rangeKind, range])
+
+      const loadSeries = useCallback(async () => {
+        try {
+          if (rangeKind === 'custom') {
+            const data = await withCustomQuery()
+            if (data) setSeries({ bucket: 'day', points: data.points, from: data.from, to: data.to })
+            return
+          }
+          setSeries(await callHost(`usage/series?kind=${rangeKind}`))
+        } catch (cause) {
+          setSeries({ bucket: 'day', points: [] })
+          setFailed(String(cause?.message ?? cause))
+        }
+      }, [rangeKind, withCustomQuery])
+
       useEffect(() => {
         let alive = true
         void (async () => {
           try {
-            const [config, statistics] = await Promise.all([callHost('config'), callHost('status')])
+            const [config, stats] = await Promise.all([callHost('config'), callHost('status')])
             if (!alive) return
             setForm(config.config)
-            setStatus(statistics)
+            setStatus(stats)
           } catch (cause) {
             if (alive) setFailed(String(cause?.message ?? cause))
           }
@@ -893,18 +1227,30 @@ window.__ModuleLoader__.load({
         return () => { alive = false }
       }, [])
 
+      useEffect(() => { void loadSeries() }, [loadSeries])
+
+      useEffect(() => {
+        void callHost('usage').then(setStatistics).catch(() => {})
+      }, [series])
+
       const update = (section, key, value) => {
-        setForm(current => {
-          if (!current) return current
-          return { ...current, [section]: { ...current[section], [key]: value } }
-        })
+        setForm(current => (current ? { ...current, [section]: { ...current[section], [key]: value } } : current))
         setMessage('')
       }
       const updateTop = (key, value) => {
         setForm(current => (current ? { ...current, [key]: value } : current))
         setMessage('')
       }
-
+      const updateTrigger = (key, patch) => {
+        setForm(current => {
+          if (!current) return current
+          const triggers = { ...current.triggers }
+          const item = typeof triggers[key] === 'boolean' ? { enabled: triggers[key], engine: 'inherit' } : triggers[key]
+          triggers[key] = { ...item, ...patch }
+          return { ...current, triggers }
+        })
+        setMessage('')
+      }
       const toggleSection = (id) => {
         setForm(current => {
           if (!current) return current
@@ -914,199 +1260,218 @@ window.__ModuleLoader__.load({
         })
         setMessage('')
       }
-
       const save = async () => {
         if (!form) return
         setSaving(true)
         setFailed('')
         try {
           const patch = {
-            enabled: form.enabled, engine: form.engine,
+            enabled: form.enabled,
+            engine: form.engine,
             sections: form.sections,
-            api: form.api, triggers: form.triggers, filter: form.filter,
+            api: form.api,
+            triggers: form.triggers,
+            filter: form.filter,
           }
-          const value = await callHost('config', { method: 'POST', body: { patch } })
-          setForm(value.config)
-          setStatus(await callHost('status'))
+          const result = await callHost('config', { method: 'POST', body: patch })
+          setForm(result.config)
           setMessage(tr('saved'))
+          void callHost('status').then(setStatus).catch(() => {})
         } catch (cause) {
-          setFailed(tr('saveFailed', { message: String(cause?.message ?? cause) }))
+          setFailed(String(cause?.message ?? cause))
         } finally {
           setSaving(false)
         }
       }
 
-      const loadCustom = async (from, to) => {
-        if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) { setCustom(null); return }
-        try {
-          const value = await callHost(`usage?from=${from}&to=${to}`)
-          setCustom(value?.custom ?? null)
-        } catch { setCustom(null) }
+      if (failed) return h('div', { style: ui.page }, h(Callout, { tone: 'error' }, failed))
+      if (!form) return h('div', { style: ui.page }, h('div', { style: ui.loading }, tr('loading')))
+
+      const apiEnabled = form.engine === 'api'
+      const triggerEngineOptions = [
+        { value: 'inherit', label: tr('engineInherit') },
+        ...(apiEnabled ? [{ value: 'api', label: tr('engineApi') }, { value: 'smart', label: tr('engineSmart') }] : []),
+        { value: 'rules', label: tr('engineLocal') },
+      ]
+      const sectionChips = SECTION_META.map(([id, labelKey]) => {
+        const on = (form.sections ?? []).includes(id)
+        return h('button', {
+          key: id,
+          type: 'button',
+          'aria-pressed': on,
+          style: on ? { ...ui.secChip, ...ui.secChipOn } : ui.secChip,
+          onClick: () => toggleSection(id),
+        }, h('span', { style: ui.secChipMark }, on ? '✓' : ''), tr(labelKey))
+      })
+
+      const rangeTabs = [['week', 'rangeWeek'], ['today', 'rangeToday'], ['month', 'rangeMonth'], ['custom', 'rangeCustom']]
+
+      const triggerRow = (key, titleKey, hintKey, extra) => {
+        const item = typeof form.triggers[key] === 'boolean'
+          ? { enabled: form.triggers[key], engine: 'inherit' }
+          : form.triggers[key]
+        return h('div', { key, style: ui.cardRow },
+          h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr(titleKey)),
+            h('div', { style: ui.hint }, tr(hintKey)),
+            apiEnabled ? h('div', { style: ui.enginePick },
+              h('span', { style: ui.enginePickLabel }, tr('triggerEngineLabel')),
+              h(Dropdown, {
+                value: item.engine ?? 'inherit',
+                options: triggerEngineOptions,
+                onChange: value => updateTrigger(key, { engine: value }),
+              })) : h('div', { style: ui.hint }, tr('engineApiBlocked'))),
+          h('div', { style: ui.rowSide },
+            extra,
+            h(SwitchRow, {
+              label: '', checked: item.enabled !== false, last: true,
+              onChange: () => updateTrigger(key, { enabled: item.enabled === false }),
+            })))
       }
-
-      const applyRange = () => {
-        const from = Date.parse(range.from)
-        const to = range.to === '' ? Date.now() : Date.parse(range.to)
-        if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) {
-          setFailed(tr('rangeInvalid')); setMessage(''); return
-        }
-        setFailed(''); setCustom(null); void loadCustom(from, to)
-      }
-
-      const usage = status?.usage ?? {}
-      const usageCard = (label, slot, key) => h('div', { key, style: ui.statCard },
-        h('div', { style: ui.statLabel }, label),
-        h('div', { style: ui.statValue }, money(slot?.costCNY)),
-        h('div', { style: ui.statMeta }, tr('tokensLabel', { tokens: integer(slot?.tokens) }), ' · ', tr('calls', { count: slot?.calls ?? 0 })))
-
-      if (!form) {
-        return h('div', { style: ui.page },
-          h(CrashBanner),
-          h('div', { style: ui.hint }, failed || tr('loading')))
-      }
-
-      const queueItems = status?.queueItems ?? []
-      const queueCount = Number(status?.queueCount ?? status?.queue ?? 0) || 0
-      const enabled = form.enabled === true
-      const apiOn = form.engine === 'api'
-      const batchOn = form.triggers.closeBatch === true
 
       return h('div', { style: ui.page },
-        h(CrashBanner),
         h('div', { style: ui.header },
-          h('div', { style: ui.headerRow },
-            h('span', { style: ui.title }, '卷末 Colophon'),
-            h(StatusPill, { on: enabled, onText: tr('statusOn'), offText: tr('statusOff') })),
-          h('div', { style: ui.subtitle }, tr('settingsSubtitle')),
-          h('div', { style: ui.meta },
-            h('span', null, tr('saveHint')),
-            status ? h('span', null, tr('dataRoot'), '：', status.dataRoot) : null)),
+          h('div', { style: ui.title }, tr('settingsLabel'), h(Pill, { on: form.enabled })),
+          h('div', { style: ui.subtitle }, tr('subtitle')),
+          h('div', { style: ui.meta }, status?.dataRoot ? `${tr('dataRoot')}：${status.dataRoot}` : '',
+            apiEnabled ? null : h('span', { style: { marginLeft: 10 } }, tr('apiDisabledHint')))),
 
-        h(Group, { title: tr('basicTitle') },
-          h(SwitchRow, {
-            label: tr('enabled'), hint: tr('enabledHint'), checked: enabled, last: true,
-            onChange: value => updateTop('enabled', value),
-          }),
-          h(Row, { last: true },
-            h(LabelBlock, { label: tr('engine'), hint: tr('engineHint') }),
-            h('div', { style: ui.control },
-              h(Segmented, {
-                value: form.engine,
-                onChange: value => updateTop('engine', value),
-                options: [
-                  { value: 'rules', label: tr('engineRules'), hint: tr('engineRulesHint') },
-                  { value: 'api', label: tr('engineApi'), hint: tr('engineApiHint') },
-                ],
-              })))),
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('basicTitle')),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('enabled')),
+            h('div', { style: ui.hint }, tr('enabledHint'))),
+            h('div', { style: ui.rowSide }, h(SwitchRow, { label: '', checked: form.enabled, last: true, onChange: () => updateTop('enabled', !form.enabled) }))),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('engineLabel')),
+            h('div', { style: ui.hint }, form.engine === 'api' ? tr('engineApiHint') : tr('engineRulesHint'))),
+            h(Dropdown, {
+              value: form.engine,
+              options: [{ value: 'rules', label: tr('engineLocal') }, { value: 'api', label: tr('engineApi') }],
+              onChange: value => updateTop('engine', value),
+            }))),
 
-        h(Group, { title: tr('sectionsTitle'), meta: `${(form.sections ?? []).length}/${SECTION_META.length}` },
-          h('div', { style: { paddingBottom: 4 } },
-            h('div', null,
-              SECTION_META.map(([id, labelKey, hintKey], index) => h(SwitchRow, {
-                key: id,
-                label: tr(labelKey),
-                hint: tr(hintKey),
-                checked: (form.sections ?? []).includes(id),
-                last: index === SECTION_META.length - 1,
-                onChange: () => toggleSection(id),
-              }))))),
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('sectionsTitle')),
+          h('div', { style: ui.cardHint }, tr('sectionsHint')),
+          h('div', { style: ui.chipGrid }, sectionChips)),
 
-        h(Group, { title: tr('triggers') },
-          h(SwitchRow, {
-            label: tr('onIdle'), hint: tr('onIdleHint'), checked: form.triggers.onIdle === true,
-            onChange: value => update('triggers', 'onIdle', value),
-          }),
-          h(SwitchRow, {
-            label: tr('onSwitch'), hint: tr('onSwitchHint'), checked: form.triggers.onSwitch === true,
-            onChange: value => update('triggers', 'onSwitch', value),
-          }),
-          h(SwitchRow, {
-            label: tr('closeBatch'), checked: batchOn, last: !batchOn,
-            onChange: value => update('triggers', 'closeBatch', value),
-          }),
-          batchOn ? h(NumberRow, {
-            label: tr('closeBatchMax'), unit: tr('unitSessions'), step: 1,
-            value: form.triggers.closeBatchMaxSessions, last: true,
-            onChange: value => update('triggers', 'closeBatchMaxSessions', value),
-          }) : null,
-          batchOn ? h(Callout, { tone: 'warn', label: tr('note') }, tr('closeBatchWarn')) : null),
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('triggers')),
+          triggerRow('onIdle', 'onIdle', 'onIdleHint'),
+          triggerRow('onSwitch', 'onSwitch', 'onSwitchHint'),
+          h('div', { style: ui.cardRow },
+            h('div', { style: ui.rowMain },
+              h('div', { style: ui.label }, tr('closeBatch')),
+              h('div', { style: ui.hint }, tr('closeBatchHint')),
+              form.triggers.closeBatch?.enabled ? h('div', { style: ui.batchNum },
+                h('span', { style: ui.labelSm }, tr('batchLimit')),
+                h(NumberInput, {
+                  value: form.triggers.closeBatchMaxSessions ?? 10, min: 1, max: 50,
+                  onChange: value => setForm(current => current ? { ...current, triggers: { ...current.triggers, closeBatchMaxSessions: Number(value) || 10 } } : current),
+                })) : null,
+              form.triggers.closeBatch?.enabled ? h(Callout, { tone: 'warn' }, tr('batchWarn')) : null),
+            h('div', { style: ui.rowSide },
+              h(SwitchRow, { label: '', checked: form.triggers.closeBatch?.enabled === true, last: true, onChange: () => updateTrigger('closeBatch', { enabled: !form.triggers.closeBatch?.enabled }) })))),
 
-        h(Group, { title: tr('apiSection'), meta: apiOn ? tr('apiOn') : tr('apiOff') },
-          h(Callout, null, tr('apiNote')),
-          h(TextRow, { label: tr('provider'), hint: 'deepseek-official', value: form.api.provider, width: 200, onChange: value => update('api', 'provider', value) }),
-          h(TextRow, { label: tr('model'), hint: 'deepseek-chat', value: form.api.model, width: 200, onChange: value => update('api', 'model', value) }),
-          h(NumberRow, { label: tr('priceIn'), hint: tr('unitPrice'), step: 0.1, unit: '元', value: form.api.priceInCNYPerM, onChange: value => update('api', 'priceInCNYPerM', value) }),
-          h(NumberRow, { label: tr('priceOut'), hint: tr('unitPrice'), step: 0.1, unit: '元', value: form.api.priceOutCNYPerM, onChange: value => update('api', 'priceOutCNYPerM', value) }),
-          h(NumberRow, { label: tr('perSummaryCap'), hint: tr('perSummaryCapHint'), step: 0.01, unit: '元', value: form.api.maxCostPerSummaryCNY, onChange: value => update('api', 'maxCostPerSummaryCNY', value) }),
-          h(NumberRow, { label: tr('dailyBudget'), hint: tr('dailyBudgetHint'), step: 1000, unit: 'tokens', value: form.api.dailyTokenBudget, onChange: value => update('api', 'dailyTokenBudget', value) }),
-          h(Row, { last: !(apiOn && status && status.apiAvailable === false) },
-            h(LabelBlock, { label: tr('overCap'), hint: tr('overCapHint') }),
-            h('div', { style: ui.control },
-              h(Segmented, {
-                value: form.api.overCap,
-                onChange: value => update('api', 'overCap', value),
-                options: [
-                  { value: 'queue', label: tr('overCapQueue') },
-                  { value: 'skip', label: tr('overCapSkip') },
-                ],
-              }))),
-          apiOn && status && status.apiAvailable === false
-            ? h(Callout, { tone: 'warn', label: tr('note') }, tr('apiUnavailable'))
-            : null),
+        h('section', { style: ui.card, ...(apiEnabled ? null : ui.cardMuted) },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('apiTitle')),
+          h('div', { style: ui.cardHint }, apiEnabled ? tr('apiHint') : tr('apiNeedEngine')),
+          h('div', { style: ui.subGroup }, tr('apiModelSub')),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('apiProviderLabel')), h('div', { style: ui.hint }, tr('apiProviderHint'))),
+            h(Dropdown, {
+              value: form.api.provider || 'deepseek-official',
+              options: [{ value: 'deepseek-official', label: tr('providerDeepseek') }],
+              onChange: value => update('api', 'provider', value),
+              disabled: !apiEnabled,
+            })),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('apiModelLabel')), h('div', { style: ui.hint }, tr('apiModelHint'))),
+            h(Dropdown, {
+              value: form.api.model || 'deepseek-chat',
+              options: [...new Set([form.api.model || 'deepseek-chat', 'deepseek-chat', 'deepseek-reasoner'])]
+                .map(model => ({ value: model, label: model })),
+              onChange: value => update('api', 'model', value),
+              disabled: !apiEnabled,
+            })),
+          h('div', { style: ui.subGroup }, tr('apiCostSub')),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('inputPrice')), h('div', { style: ui.hint }, tr('inputPriceHint'))),
+            h(NumberInput, { value: form.api.priceInCNYPerM, step: 0.1, unit: tr('priceUnit'), disabled: !apiEnabled, onChange: value => update('api', 'priceInCNYPerM', Number(value)) })),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('outputPrice')), h('div', { style: ui.hint }, tr('outputPriceHint'))),
+            h(NumberInput, { value: form.api.priceOutCNYPerM, step: 0.1, unit: tr('priceUnit'), disabled: !apiEnabled, onChange: value => update('api', 'priceOutCNYPerM', Number(value)) })),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('perSummaryCap')), h('div', { style: ui.hint }, tr('perSummaryCapHint'))),
+            h(NumberInput, { value: form.api.maxCostPerSummaryCNY, step: 0.01, unit: tr('yuan'), disabled: !apiEnabled, onChange: value => update('api', 'maxCostPerSummaryCNY', Number(value)) })),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('dailyBudget')), h('div', { style: ui.hint }, tr('dailyBudgetHint'))),
+            h(NumberInput, { value: form.api.dailyTokenBudget, step: 1000, unit: tr('tokens'), disabled: !apiEnabled, onChange: value => update('api', 'dailyTokenBudget', Number(value)) })),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('overCap')), h('div', { style: ui.hint }, tr('overCapHint'))),
+            h(Dropdown, {
+              value: form.api.overCap,
+              options: [{ value: 'queue', label: tr('overCapQueue') }, { value: 'skip', label: tr('overCapSkip') }],
+              onChange: value => update('api', 'overCap', value),
+              disabled: !apiEnabled,
+            }))),
 
-        h(Group, { title: tr('filter') },
-          h(NumberRow, { label: tr('minMessages'), hint: tr('minMessagesHint'), unit: tr('unitMessages'), value: form.filter.minMessages, onChange: value => update('filter', 'minMessages', value) }),
-          h(NumberRow, { label: tr('minTokens'), hint: tr('minTokensHint'), unit: 'tokens', step: 500, last: true, value: form.filter.minTokens, onChange: value => update('filter', 'minTokens', value) })),
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('filterTitle')),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('minMessages')), h('div', { style: ui.hint }, tr('minMessagesHint'))),
+            h(NumberInput, { value: form.filter.minMessages, step: 1, unit: tr('unitMessages'), onChange: value => update('filter', 'minMessages', Number(value)) })),
+          h('div', { style: ui.cardRow }, h('div', { style: ui.rowMain },
+            h('div', { style: ui.label }, tr('minTokens')), h('div', { style: ui.hint }, tr('minTokensHint'))),
+            h(NumberInput, { value: form.filter.minTokens, step: 100, unit: tr('unitTokens'), onChange: value => update('filter', 'minTokens', Number(value)) }))),
 
-        h(Group, { title: tr('queueTitle'), meta: queueCount > 0 ? String(queueCount) : tr('queueEmpty') },
-          queueItems.length === 0
-            ? h('div', { style: ui.emptyBox }, tr('queueEmpty'))
-            : h('div', { style: ui.queueList },
-              queueItems.map(item => h('div', { key: item.sessionId, style: ui.queueRow },
-                h('span', { style: { fontWeight: 600 } }, String(item.sessionId).slice(0, 14)),
-                h('span', { style: ui.hint }, tr('queueReason', { reason: item.reason })),
-                h('span', { style: { ...ui.hint, marginLeft: 'auto' } }, new Date(item.at).toLocaleString())))),
-          h(Row, { last: true },
-            h('div', { style: ui.hint }, tr('queueHint')),
-            h('div', { style: ui.control },
-              h('button', {
-                style: queueCount === 0 ? { ...ui.buttonSecondary, ...ui.buttonDisabled } : ui.buttonSecondary,
-                disabled: queueCount === 0,
-                onClick: async () => {
-                  setFailed('')
-                  try {
-                    await callHost('queue/run', { method: 'POST', body: {} })
-                    setStatus(await callHost('status'))
-                    setMessage(tr('queueRun'))
-                  } catch (cause) { setFailed(String(cause?.message ?? cause)) }
-                },
-              }, tr('queueProcess'))))),
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('queueTitle')),
+          h('div', { style: ui.cardHint }, tr('queueHint')),
+          (status?.queueItems ?? []).length === 0
+            ? h('div', { style: ui.queueEmpty }, tr('queueEmpty'))
+            : h('div', null, status.queueItems.map(item => h('div', { key: item.sessionId, style: ui.queueRow },
+              h('span', { style: ui.queueTitle }, item.sessionId),
+              h('span', { style: ui.queueReason }, tr(`reason_${item.reason}`) || item.reason)))),
+          h('div', { style: ui.inlineActions },
+            h('button', {
+              style: { ...ui.buttonSecondary, ...(status?.queueCount > 0 ? null : ui.buttonDisabled) },
+              disabled: !(status?.queueCount > 0),
+              onClick: async () => {
+                try { await callHost('queue/run'); setStatus(await callHost('status')) } catch (cause) { setFailed(String(cause?.message ?? cause)) }
+              },
+            }, tr('processQueue')))),
 
-        h(Group, { title: tr('usage'), meta: tr('localZero') },
+        h('section', { style: ui.card },
+          h('div', { style: ui.cardTitle }, h('span', { style: ui.cardTitleBar }), tr('usageTitle')),
+          h('div', { style: ui.usageHead },
+            h('div', { style: ui.tabs },
+              rangeTabs.map(([kind, key]) => h('button', {
+                key, type: 'button',
+                style: rangeKind === kind ? { ...ui.tab, ...ui.tabOn } : ui.tab,
+                onClick: () => setRangeKind(kind),
+              }, tr(key)))),
+            h('span', { style: ui.hint }, form.engine === 'api' ? tr('usageApiHint') : tr('usageRulesHint'))),
+          rangeKind === 'custom' ? h('div', { style: ui.customRow },
+            h('span', { style: ui.labelSm }, tr('from')),
+            h('input', { type: 'datetime-local', style: ui.input, value: range.from, onChange: event => setRange(current => ({ ...current, from: event.target.value })) }),
+            h('span', { style: ui.labelSm }, tr('to')),
+            h('input', { type: 'datetime-local', style: ui.input, value: range.to, onChange: event => setRange(current => ({ ...current, to: event.target.value })) })) : null,
+          h(UsageChart, { points: series?.points ?? [], empty: tr('usageEmpty') }),
           h('div', { style: ui.statGrid },
-            usageCard(tr('usageHour'), usage.hour, 'hour'),
-            usageCard(tr('usageDay'), usage.day, 'day'),
-            usageCard(tr('usageWeek'), usage.week, 'week'),
-            usageCard(tr('usageMonth'), usage.month, 'month')),
-          custom ? h('div', { style: { ...ui.statGrid, gridTemplateColumns: '1fr' } }, usageCard(tr('usageCustom'), custom, 'custom')) : null,
-          h('div', { style: ui.rangeRow },
-            h('label', { style: ui.field },
-              h('span', null, tr('from')),
-              h('input', { style: ui.input, type: 'datetime-local', value: range.from, onChange: event => setRange(current => ({ ...current, from: event.target.value })) })),
-            h('label', { style: ui.field },
-              h('span', null, tr('to')),
-              h('input', { style: ui.input, type: 'datetime-local', value: range.to, onChange: event => setRange(current => ({ ...current, to: event.target.value })) })),
-            h('button', { style: ui.buttonSecondary, onClick: () => void applyRange() }, tr('apply')),
-            h('span', { style: { ...ui.unit, paddingBottom: 6 } }, tr('customHint'))),
-          h('div', { style: { paddingBottom: 6 } }, h('span', { style: ui.unit }, tr('rangeEmptyHint')))),
+            [['hour', 'rangeHour'], ['day', 'rangeToday'], ['week', 'rangeWeek'], ['month', 'rangeMonth']].map(([kind, key]) => {
+              const stat = statistics?.ranges?.[kind] ?? { tokens: 0, costCNY: 0, calls: 0 }
+              return h('div', { key: kind, style: ui.statCard },
+                h('div', { style: ui.statLabel }, tr(key)),
+                h('div', { style: ui.statValue }, `¥${Number(stat.costCNY || 0).toFixed(4)}`),
+                h('div', { style: ui.statFoot }, `${Number(stat.tokens || 0).toLocaleString()} token · ${stat.calls} 次`))
+            }))),
 
         h('div', { style: ui.footer },
-          failed
-            ? h('span', { style: { ...ui.footerText, color: 'var(--dsw-alias-state-error-primary, #ef675c)' } }, failed)
-            : message
-              ? h('span', { style: { ...ui.footerText, color: 'var(--dsw-alias-state-success-primary, #6ed889)' } }, message)
-              : h('span', { style: ui.footerText }, tr('saveHint')),
-          h('button', { style: saving ? { ...ui.buttonPrimary, opacity: 0.7, cursor: 'wait' } : ui.buttonPrimary, disabled: saving, onClick: () => void save() },
+          h('span', { style: message ? ui.footerOk : failed ? ui.footerBad : ui.hint },
+            message || failed || tr('saveHint')),
+          h('button', { style: { ...ui.buttonPrimary, ...(saving ? ui.buttonDisabled : null) }, disabled: saving, onClick: () => void save() },
             saving ? tr('saving') : tr('save'))))
     }
 

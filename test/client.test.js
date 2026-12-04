@@ -42,7 +42,7 @@ test('client bundle registers the composer dock and the settings section', async
   assert.equal(dock.definition.id, 'colophon')
   assert.equal(settings.definition.name, 'settings.section')
   assert.equal(settings.definition.id, 'colophon')
-  assert.match(String(settings.definition.label()), /Colophon/u)
+  assert.match(String(settings.definition.label()), /colophon/u)
 
   // The hero (new session) must not render the chip.
   assert.equal(dock.component({ variant: 'hero', sessionId: 's1' }), null)

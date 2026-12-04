@@ -37,9 +37,9 @@ export const Config = Schema.object({
     overCap: Schema.union([Schema.const('queue'), Schema.const('skip')]).default('queue'),
   }),
   triggers: Schema.object({
-    onIdle: Schema.boolean().default(true),
-    onSwitch: Schema.boolean().default(true),
-    closeBatch: Schema.boolean().default(false),
+    onIdle: Schema.any().default({ enabled: true, engine: 'inherit' }),
+    onSwitch: Schema.any().default({ enabled: true, engine: 'inherit' }),
+    closeBatch: Schema.any().default({ enabled: false, engine: 'inherit' }),
     closeBatchMaxSessions: Schema.number().default(10),
   }),
   /** Blocks shown in the digest, in the order the settings page lists them. */
