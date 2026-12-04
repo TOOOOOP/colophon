@@ -274,14 +274,30 @@ window.__ModuleLoader__.load({
       },
       panelHead: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 },
       title: { fontSize: 15, fontWeight: 600, color: 'var(--dsw-alias-label-primary, #1f2329)' },
-      digestTitle: { fontSize: 13, fontWeight: 600, color: 'var(--dsw-alias-label-secondary, #4e5969)', marginBottom: 4 },
-      digestBlock: { marginTop: 4, paddingTop: 12, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(0,0,0,0.07))' },
+      digestTitle: {
+        fontSize: 15, fontWeight: 650, letterSpacing: '-0.01em',
+        color: 'var(--dsw-alias-state-business-primary, #4d6bfe)', marginBottom: 6,
+        display: 'flex', alignItems: 'center', gap: 7,
+      },
+      digestTitleBar: { width: 3, height: 14, borderRadius: 2, background: 'currentColor', display: 'inline-block' },
+      digestBlock: { marginTop: 6, paddingTop: 14, borderTop: '1px solid var(--dsw-alias-border-l1, rgba(0,0,0,0.07))' },
+      digestPara: { margin: '0 0 6px', fontSize: 13, lineHeight: 1.65, color: 'var(--dsw-alias-label-primary, #1f2329)' },
+      digestList: { margin: '4px 0 6px', paddingLeft: 20, fontSize: 13, lineHeight: 1.7, color: 'var(--dsw-alias-label-primary, #1f2329)' },
+      digestItem: { marginBottom: 2, paddingLeft: 2 },
       digestBody: {
         whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: 0, fontFamily: 'inherit',
         fontSize: 13, lineHeight: 1.65, color: 'var(--dsw-alias-label-primary, #1f2329)',
       },
       pre: { whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: 0, fontFamily: 'var(--dsh-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', fontSize: 11, lineHeight: 1.6 },
-      actions: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' },
+      actions: {
+        display: 'flex', gap: 8, marginTop: 14, paddingTop: 12, flexWrap: 'wrap',
+        borderTop: '1px solid var(--dsw-alias-border-l1, rgba(0,0,0,0.07))',
+      },
+      closeIcon: {
+        appearance: 'none', border: 0, background: 'transparent', cursor: 'pointer', marginLeft: 4,
+        width: 26, height: 26, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+        color: 'var(--dsw-alias-label-tertiary, #8b93a1)', fontSize: 14, lineHeight: 1,
+      },
       button: {
         padding: '4px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)',
         background: 'rgba(255,255,255,0.08)', color: 'inherit', cursor: 'pointer', fontSize: 12,
@@ -463,6 +479,45 @@ window.__ModuleLoader__.load({
         .filter(block => block.body !== '' || /^(卷末|Colophon)/i.test(block.heading) === false)
     }
 
+    /** Render one digest block: paragraphs plus a numbered list for bullet lines. */
+    function renderDigestBlock(block, key) {
+      const nodes = []
+      let paragraphs = []
+      let items = []
+      const flushParagraph = () => {
+        if (paragraphs.length > 0) {
+          nodes.push(h('p', { key: `p${nodes.length}`, style: styles.digestPara }, paragraphs.join('\n')))
+          paragraphs = []
+        }
+      }
+      const flushItems = () => {
+        if (items.length > 0) {
+          nodes.push(h('ol', { key: `l${nodes.length}`, style: styles.digestList },
+            items.map((item, index) => h('li', { key: index, style: styles.digestItem }, item))))
+          items = []
+        }
+      }
+      for (const raw of block.body.split('\n')) {
+        const line = raw.trim()
+        const bullet = line.match(/^[-*•]\s+(.*)$/)
+        if (bullet) {
+          flushParagraph()
+          items.push(bullet[1])
+        } else if (line === '') {
+          flushParagraph()
+          flushItems()
+        } else {
+          flushItems()
+          paragraphs.push(line)
+        }
+      }
+      flushItems()
+      flushParagraph()
+      return h('div', { key, style: styles.digestBlock },
+        h('div', { style: styles.digestTitle }, h('span', { style: styles.digestTitleBar }), block.heading),
+        nodes)
+    }
+
     /** The chip + floating digest panel above the composer. */
     function ColophonDock(props) {
       const sessionId = props.sessionId
@@ -542,14 +597,16 @@ window.__ModuleLoader__.load({
         h('div', { style: styles.panelHead },
           h('span', { style: styles.title }, tr('panelTitle')),
           h('span', { style: { ...styles.muted, marginRight: 'auto' } }, digest?.updatedAt ? new Date(digest.updatedAt).toLocaleString() : ''),
-          h('button', { style: { ...styles.buttonPrimary, minWidth: 92 }, onClick: () => void generate(), disabled: loading },
-            digest ? tr('regenerate') : tr('generate'))),
+          h('button', { style: { ...styles.buttonPrimary, minWidth: 92, height: 30 }, onClick: () => void generate(), disabled: loading },
+            digest ? tr('regenerate') : tr('generate')),
+          h('button', {
+            style: styles.closeIcon, title: tr('close'), 'aria-label': tr('close'),
+            onClick: () => setOpen(false),
+          }, '✕')),
         loading ? h('div', { style: styles.muted }, tr('loading'))
           : error ? h('div', { style: styles.warn }, tr('failed', { message: error }))
             : blocks.length > 0
-              ? h('div', null, blocks.map((block, index) => h('div', { key: index, style: index === 0 ? null : styles.digestBlock },
-                h('div', { style: styles.digestTitle }, block.heading),
-                h('div', { style: styles.digestBody }, block.body))))
+              ? h('div', null, blocks.map((block, index) => renderDigestBlock(block, index)))
               : h('div', { style: styles.muted }, tr('empty')),
         h('div', { style: styles.actions },
           digest?.markdown ? h('button', { style: styles.buttonSecondary, onClick: () => void copy() }, copied ? tr('copied') : tr('copy')) : null,
