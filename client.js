@@ -253,15 +253,22 @@ window.__ModuleLoader__.load({
 
     const styles = {
       chip: {
-        display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 12px', height: 28,
-        border: '1px solid var(--dsw-alias-border-l2, rgba(0,0,0,0.14))', borderRadius: 8,
-        background: 'var(--dsw-alias-bg-layer-2, #f2f3f5)',
-        color: 'var(--dsw-alias-label-primary, #1f2329)', cursor: 'pointer', fontSize: 13, fontWeight: 500,
+        display: 'inline-flex', alignItems: 'center', gap: 7, padding: '0 14px', height: 32,
+        borderRadius: 10, cursor: 'pointer', fontSize: 13, fontWeight: 600, letterSpacing: '0.01em',
+        color: 'var(--dsw-alias-button-primary-fill, #4d6bfe)',
+        border: '1px solid color-mix(in srgb, var(--dsw-alias-button-primary-fill, #4d6bfe) 55%, transparent)',
+        background: 'color-mix(in srgb, var(--dsw-alias-button-primary-fill, #4d6bfe) 12%, transparent)',
+        boxShadow: '0 1px 2px rgba(0,0,0,0.06)', transition: 'background 120ms ease, box-shadow 120ms ease',
+      },
+      chipHover: {
+        background: 'color-mix(in srgb, var(--dsw-alias-button-primary-fill, #4d6bfe) 22%, transparent)',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.18)',
       },
       chipOn: {
         border: '1px solid var(--dsw-alias-button-primary-fill, #4d6bfe)',
-        background: 'color-mix(in srgb, var(--dsw-alias-button-primary-fill, #4d6bfe) 12%, transparent)',
+        background: 'color-mix(in srgb, var(--dsw-alias-button-primary-fill, #4d6bfe) 20%, transparent)',
       },
+      chipIcon: { display: 'inline-flex', width: 14, height: 14, alignItems: 'center', justifyContent: 'center', fontSize: 13, lineHeight: 1 },
       dot: { width: 7, height: 7, borderRadius: 999, background: '#4cc38a', display: 'inline-block' },
       dotEmpty: { width: 7, height: 7, borderRadius: 999, background: 'rgba(255,255,255,0.35)', display: 'inline-block' },
       panel: {
@@ -523,6 +530,7 @@ window.__ModuleLoader__.load({
       const sessionId = props.sessionId
       const variant = props.variant
       const [open, setOpen] = useState(false)
+      const [hovered, setHovered] = useState(false)
       const [loading, setLoading] = useState(false)
       const [digest, setDigest] = useState(null)
       const [error, setError] = useState('')
@@ -583,13 +591,19 @@ window.__ModuleLoader__.load({
       // The hero (new session) has no history yet; keep it clean.
       if (variant === 'hero' || !sessionId) return null
 
+      const chipStyle = { ...styles.chip, ...(digest ? styles.chipOn : null), ...(hovered ? styles.chipHover : null) }
       const chip = h('button', {
-        style: digest ? { ...styles.chip, ...styles.chipOn } : styles.chip,
+        type: 'button',
+        style: chipStyle,
         title: tr('panelTitle'),
+        'aria-expanded': open,
+        onMouseEnter: () => setHovered(true),
+        onMouseLeave: () => setHovered(false),
         onClick: () => setOpen(current => !current),
       },
-        h('span', { style: digest ? styles.dot : styles.dotEmpty }),
-        h('span', null, digest ? tr('chipReady') : tr('chipEmpty')))
+        h('span', { style: styles.chipIcon, 'aria-hidden': true }, '✎'),
+        h('span', null, digest ? tr('chipReady') : tr('chipEmpty')),
+        h('span', { style: { opacity: 0.6, marginLeft: 2, fontSize: 11 } }, '▾'))
 
       const blocks = digest?.markdown ? parseDigestBlocks(digest.markdown) : []
 
